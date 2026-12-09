@@ -67,6 +67,10 @@
     .cover-image { margin: 2rem 0 0; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.12); }
     .cover-image img { display: block; width: 100%; max-height: 620px; object-fit: cover; object-position: top center; }
     .cover-image figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .78rem; }
+    .process-image { margin: 0; padding: .75rem; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.1); }
+    .process-image img { display: block; width: 100%; height: auto; }
+    .low-fidelity-gallery .process-image img { transform: rotate(180deg); }
+    .process-image figcaption { padding: .8rem .35rem .2rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
     .evaluation-image { margin: 0; padding: .75rem; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.1); }
     .evaluation-image img { display: block; width: 100%; height: auto; }
     .evaluation-image figcaption { padding: .8rem .35rem .2rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
@@ -129,9 +133,9 @@
       <div class="section-inner">
         <h2 class="section-heading" id="overview-title">Project Overview</h2>
         <div class="intro-copy">
-          <p><strong>Project summary </strong> Describe the Cheyenne Mountain Zoo website redesign, why improving the visitor experience mattered, and the outcome of the project. Use this as the quick “too long; didn’t read” recap.</p>
-          <p><strong>My role (draft this in 1–2 sentences):</strong> Name your responsibilities across research, UX, visual design, prototyping, and evaluation, and note whether you worked independently or with a team.</p>
-          <p><strong>Challenge (draft this in 2–3 sentences):</strong> Explain the problem you set out to solve and the limits you worked within, such as time, project scope, tools, or access to users.</p>
+          <p><strong>Project summary:</strong> I redesigned the Cheyenne Mountain Zoo website in Colorado Springs, CO. The current site had multiple complications in information architecture and challenging navigation issues due to loads of misinformation and content. My redesign process focused on improving the usability and interaction between the site and users, and also the visual hierarchy of information to showcase a simplified user experience while still maintaining the zoo’s engaging and exciting persona. </p>
+          <p><strong>My role:</strong> I worked independently as the UX designer and researcher, completing the end-to-end process of redesigning this site. As the designer, I completed low-, mid-, and high-fidelity prototypes in Figma. As the researcher, I conducted five different usability tests before the design process, and three user tests between my two high-fidelity prototypes. </p>
+          <p><strong>Challenge:</strong> For my redesign of the CMZ site, I aimed to solve the problem of updating the flow of finding and purchasing tickets to the zoo. The current experience state was hard to use and led to points of misinformation and miscommunication for users. A limitation I encountered throughout this redesign was designing simplified components for the purchasing section of the site within a limited timeframe. </p>
         </div>
         <div class="project-details" aria-label="Project details">
           <article class="detail"><p class="detail-label">Role</p><p class="detail-value">UX/UI Researcher and Designer</p></article>
@@ -153,7 +157,6 @@
         <p class="section-lede">Key findings from usability testing and user interviews</p>
         <article class="chapter" id="usability-review">
           <h3>Usability testing of current experience</h3>
-          <p class="chapter-note">Current site evaluation · 3–5 sentences recommended</p>
           <p>Before taking a jump into redesigning, I conducted five usability tests on the current state of the Cheyenne Mountain Zoo (CMZ) website. The usability test asked the users to follow the steps to “purchase non-member tickets for a time slot on October 21st for 11:00 am entry”. From my usability testing data, I created an affinity map to help understand multiple themes of what users would like to see when visiting the CMZ website. The main themes I found were Misinformation, Inaccurate User Interaction, General Information, Not Working Pieces, and Fun/Exciting Moments.</p>
           <p>The largest pain points were the length of the current site pages and the time-consuming process of trying to purchase tickets. The main takeaway from users was that they want a more accurate, simpler ticket-purchasing experience.</p>
 </p>
@@ -176,48 +179,45 @@
         </article>
         <article class="chapter" id="task-flow">
           <h3>Task flow</h3>
-          <p class="chapter-note">3–5 sentences recommended · 1 required image</p>
-          <p>Explain the primary visitor task you mapped and how the flow moves through the redesigned experience. Note key decisions, branches, or steps you simplified.</p>
+          <p>After analyzing my usability testing data and finalizing my problem statement, I created a new proposed task flow for purchasing admission tickets. My goal was to minimize the amount of pages as much as possible with minimal & correct information. </p>
           <figure class="evaluation-image"><img src="assets/cmz-zoo-task-flow.png" alt="Task flow showing a visitor opening the zoo website, selecting Plan a Visit, choosing ticket dates and options, adding tickets to a cart, entering payment and ticket transfer information, and reaching final confirmation"><figcaption>Task flow · Planning a visit and purchasing tickets</figcaption></figure>
         </article>
         <article class="chapter" id="low-fidelity">
           <h3>Low fidelity wireframes</h3>
-          <p class="chapter-note">3–5 sentences recommended · 4–6 screens required</p>
-          <p>Describe how you translated the task flow into early screen layouts. Note the content hierarchy and navigation decisions you explored at this stage.</p>
-          <div class="placeholder-grid triple">
-            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen one"><div><span>Low fidelity · screen 1</span><small>Use the same screen set throughout.</small></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen two"><div><span>Low fidelity · screen 2</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen three"><div><span>Low fidelity · screen 3</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen four"><div><span>Low fidelity · screen 4</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional low fidelity wireframes placeholder screen five"><div><span>Low fidelity · screen 5 (optional)</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional low fidelity wireframes placeholder screen six"><div><span>Low fidelity · screen 6 (optional)</span></div></figure>
+          <p>For low-fidelity, I sketched out my proposed user flow and ideated the possible different design choices I could make with the homepage and the possible ticket purchasing flow, along with the events page. My goal was to have simplified interactions and consolidate the amount of information whilst still keeping the “exciting” character of the CMZ zoo.</p>
+          <div class="placeholder-grid triple low-fidelity-gallery">
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-1.png" alt="Hand-drawn low fidelity wireframe for the Cheyenne Mountain Zoo homepage, photographed upside down"><figcaption>Low fidelity wireframe · Homepage</figcaption></figure>
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-2.png" alt="Hand-drawn low fidelity wireframe for the zoo events page, photographed upside down"><figcaption>Low fidelity wireframe · Events page</figcaption></figure>
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-3.png" alt="Photo of a paper sheet with a small portion of a hand-drawn low fidelity wireframe visible near the bottom"><figcaption>Low fidelity wireframe · Additional page sketch</figcaption></figure>
           </div>
         </article>
         <article class="chapter" id="mid-fidelity">
           <h3>Mid fidelity wireframes</h3>
-          <p class="chapter-note">3–5 sentences recommended · same 4–6 screens</p>
-          <p>Describe what changed as you refined the layouts, content, and interactions. Call out which ideas from the low fidelity stage you kept or adjusted.</p>
-          <div class="placeholder-grid triple">
-            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen one"><div><span>Mid fidelity · screen 1</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen two"><div><span>Mid fidelity · screen 2</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen three"><div><span>Mid fidelity · screen 3</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen four"><div><span>Mid fidelity · screen 4</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional mid fidelity wireframes placeholder screen five"><div><span>Mid fidelity · screen 5 (optional)</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional mid fidelity wireframes placeholder screen six"><div><span>Mid fidelity · screen 6 (optional)</span></div></figure>
+          <p>My mid-fidelity wireframes focus on bringing my low-fidelity ideas to life in Figma. I created prototypes of individual components that I wanted on the page, keeping all design choices minimal until high-fidelity. I solidified my choices on keeping the ticket purchasing flow pages minimal and also highlighted and described information in more depth, such as the member options/descriptions. I wanted to focus on the main design to have a simplified approach and add in fun components such as images to bigger areas/bodies of space on the page. </p>
+          <div class="placeholder-grid triple mid-fidelity-gallery">
+            <figure class="process-image"><img src="assets/Flowname%20-%20D1.png" alt="Mid fidelity zoo redesign screen D1"><figcaption>Mid fidelity screen · D1</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D2.png" alt="Mid fidelity zoo redesign screen D2"><figcaption>Mid fidelity screen · D2</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D3.png" alt="Mid fidelity zoo redesign screen D3"><figcaption>Mid fidelity screen · D3</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D4.png" alt="Mid fidelity zoo redesign screen D4"><figcaption>Mid fidelity screen · D4</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D5.png" alt="Mid fidelity zoo redesign screen D5"><figcaption>Mid fidelity screen · D5</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D6.png" alt="Mid fidelity zoo redesign screen D6"><figcaption>Mid fidelity screen · D6</figcaption></figure>
           </div>
         </article>
         <article class="chapter" id="high-fidelity">
-          <h3>High fidelity interactive prototype</h3>
-          <p class="chapter-note">3–5 sentences recommended · prototype link and same 4–6 screens required</p>
-          <p>Explain how the final visual system and interactions support the visitor task. Add the shareable prototype URL and note the most important interaction to try.</p>
-          <p><a class="prototype-link" href="#high-fidelity" aria-label="Add your prototype link here">[Add prototype link]</a></p>
-          <div class="placeholder-grid triple">
-            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen one"><div><span>High fidelity · screen 1</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen two"><div><span>High fidelity · screen 2</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen three"><div><span>High fidelity · screen 3</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen four"><div><span>High fidelity · screen 4</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional high fidelity prototype placeholder screen five"><div><span>High fidelity · screen 5 (optional)</span></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Optional high fidelity prototype placeholder screen six"><div><span>High fidelity · screen 6 (optional)</span></div></figure>
+          <h3>High-fidelity interactive prototype</h3>
+          <p>After completing my mid-fidelity and focusing on feedback and discussions I had with my peers, I updated aspects of my mid-fidelity design in Figma and implemented my design system and focus of interaction to then create my high-fidelity prototype. I created two different versions of my high-fidelity based on user & instructor feedback. The majority of my work in high-fidelity was to capture the streamlined & simplified ticket purchasing process and add in the spark of CMZ’s character. </p>
+          <p>Explore the final zoo redesign screens below or open the interactive Figma prototype.</p>
+          <p><a class="prototype-link" href="https://www.figma.com/proto/dgakY9Ps1CW0LpIWtVm7Se/UX1-Fall-2026-Template---Divya?node-id=1-65&viewport=509%2C149%2C0.07&t=tLQMV9Ql7pYvpvr3-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A61&starting-point-node-id=1%3A65" aria-label="Open the final zoo redesign prototype in Figma">Final Prototype</a></p>
+          <div class="placeholder-grid triple high-fidelity-gallery">
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D1.png" alt="High-fidelity zoo redesign screen D1" loading="lazy"><figcaption>High-fidelity screen · D1</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D2.png" alt="High-fidelity zoo redesign screen D2" loading="lazy"><figcaption>High-fidelity screen · D2</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D3.png" alt="High-fidelity zoo redesign screen D3" loading="lazy"><figcaption>High-fidelity screen · D3</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D4.png" alt="High-fidelity zoo redesign screen D4" loading="lazy"><figcaption>High-fidelity screen · D4</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D6.png" alt="High-fidelity zoo redesign screen D6" loading="lazy"><figcaption>High-fidelity screen · D6</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D7.png" alt="High-fidelity zoo redesign screen D7" loading="lazy"><figcaption>High-fidelity screen · D7</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D8.png" alt="High-fidelity zoo redesign screen D8" loading="lazy"><figcaption>High-fidelity screen · D8</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D9.png" alt="High-fidelity zoo redesign screen D9" loading="lazy"><figcaption>High-fidelity screen · D9</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20extra%20frame.png" alt="Additional high-fidelity zoo redesign screen" loading="lazy"><figcaption>High-fidelity screen · Extra frame</figcaption></figure>
           </div>
         </article>
         <article class="chapter" id="instructor-feedback">
@@ -283,6 +283,10 @@
   </script>
 </body>
 </html>
+
+
+
+
 
 
 
