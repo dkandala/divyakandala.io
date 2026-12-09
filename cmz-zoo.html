@@ -64,12 +64,18 @@
     .placeholder-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
     .placeholder-grid.single { grid-template-columns: minmax(0,1fr); }
     .placeholder-grid.triple { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .cover-image { margin: 2rem 0 0; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.12); }
+    .cover-image img { display: block; width: 100%; max-height: 620px; object-fit: cover; object-position: top center; }
+    .cover-image figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .78rem; }
+    .evaluation-image { margin: 0; padding: .75rem; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.1); }
+    .evaluation-image img { display: block; width: 100%; height: auto; }
+    .evaluation-image figcaption { padding: .8rem .35rem .2rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
     .image-placeholder { display: grid; min-height: 220px; place-items: center; margin: 0; padding: 1.25rem; border: 2px dashed #a78b9e; color: var(--accent); background: repeating-linear-gradient(135deg,#f4ecee,#f4ecee 12px,#f9f5f6 12px,#f9f5f6 24px); text-align: center; }
     .image-placeholder.wide { min-height: 300px; }
     .image-placeholder span { display: block; max-width: 34ch; font-weight: 800; }
     .image-placeholder small { display: block; margin-top: .5rem; color: var(--muted); font-size: .76rem; font-weight: 400; }
     .image-placeholder figcaption { grid-column: 1; margin-top: .7rem; color: var(--muted); font-size: .75rem; }
-    .hMW { margin: 1.5rem 0; padding: 1.5rem; color: #fff; background: #342632; text-align: center; }
+    .hMW { width: min(100%, 860px); margin: 1.5rem auto; padding: 1.5rem; color: #fff; background: #342632; text-align: center; }
     .hMW p { margin: 0; color: #f2b34c; font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; }
     .prototype-link { display: inline-block; margin-top: .5rem; padding: .8rem 1.1rem; border: 1px solid var(--accent); color: var(--accent); font-weight: 800; text-decoration: none; }
     .prototype-link:hover { color: #fff; background: var(--accent); }
@@ -114,7 +120,7 @@
         <p class="hero-kicker">UX / Web Design · Case Study</p>
         <h1 id="project-title">Redesigning the Cheyenne Mountain Zoo Website</h1>
         <p class="hero-subtitle">A research-led redesign concept for a clearer, more welcoming zoo visit planning experience.</p>
-        <p class="hero-meta">Project overview · Draft in progress</p>
+        <p class="hero-meta">Project overview</p>
         <div class="actions"><a class="button" href="project-work.html">Back to My Work</a></div>
       </div>
     </section>
@@ -123,16 +129,16 @@
       <div class="section-inner">
         <h2 class="section-heading" id="overview-title">Project Overview</h2>
         <div class="intro-copy">
-          <p><strong>Project summary (draft this in 2–3 sentences):</strong> Describe the Cheyenne Mountain Zoo website redesign, why improving the visitor experience mattered, and the outcome of the project. Use this as the quick “too long; didn’t read” recap.</p>
+          <p><strong>Project summary </strong> Describe the Cheyenne Mountain Zoo website redesign, why improving the visitor experience mattered, and the outcome of the project. Use this as the quick “too long; didn’t read” recap.</p>
           <p><strong>My role (draft this in 1–2 sentences):</strong> Name your responsibilities across research, UX, visual design, prototyping, and evaluation, and note whether you worked independently or with a team.</p>
           <p><strong>Challenge (draft this in 2–3 sentences):</strong> Explain the problem you set out to solve and the limits you worked within, such as time, project scope, tools, or access to users.</p>
         </div>
         <div class="project-details" aria-label="Project details">
-          <article class="detail"><p class="detail-label">Role</p><p class="detail-value">[Add your role and responsibilities]</p></article>
-          <article class="detail"><p class="detail-label">Project context</p><p class="detail-value">[Add course / team / timeline]</p></article>
+          <article class="detail"><p class="detail-label">Role</p><p class="detail-value">UX/UI Researcher and Designer</p></article>
+          <article class="detail"><p class="detail-label">Project context</p><p class="detail-value">ATLS 4620: User Experience Design 1</p></article>
           <article class="detail"><p class="detail-label">Deliverable</p><p class="detail-value">Responsive website redesign and prototype</p></article>
         </div>
-        <figure class="image-placeholder wide" role="img" aria-label="Cover image placeholder for the Cheyenne Mountain Zoo redesign project"><div><span>Cover image placeholder</span><small>Replace with a strong hero image of the redesigned experience or zoo website.</small></div></figure>
+        <figure class="cover-image"><img src="assets/cmz-zoo-redesign-cover.png" alt="Cheyenne Mountain Zoo redesigned homepage featuring a giraffe and zebras in a savanna habitat, with navigation and featured experiences"><figcaption>Cheyenne Mountain Zoo redesign · Homepage cover</figcaption></figure>
         <nav aria-label="Case study sections">
           <ul class="toc">
             <li><a href="#research">01 · Research</a></li><li><a href="#design">02 · Design</a></li><li><a href="#evaluation">03 · Evaluation &amp; results</a></li><li><a href="#reflection">04 · Reflection</a></li>
@@ -144,17 +150,18 @@
     <section class="section" id="research" aria-labelledby="research-title">
       <div class="section-inner">
         <h2 class="section-heading" id="research-title">Research</h2>
-        <p class="section-lede">Summarize each bolded area in approximately 3–5 sentences once your findings are ready.</p>
+        <p class="section-lede">Key findings from usability testing and user interviews</p>
         <article class="chapter" id="usability-review">
           <h3>Usability testing of current experience</h3>
           <p class="chapter-note">Current site evaluation · 3–5 sentences recommended</p>
-          <p>Describe what you did to evaluate the existing Cheyenne Mountain Zoo website. Record the key pain points you found and the opportunities those findings suggested. Include the pages, tasks, or evaluation approach you focused on.</p>
-          <p class="prompt"><strong>Writing prompts:</strong> What did you do? What pain points did you identify? What key opportunities did you uncover?</p>
+          <p>Before taking a jump into redesigning, I conducted five usability tests on the current state of the Cheyenne Mountain Zoo (CMZ) website. The usability test asked the users to follow the steps to “purchase non-member tickets for a time slot on October 21st for 11:00 am entry”. From my usability testing data, I created an affinity map to help understand multiple themes of what users would like to see when visiting the CMZ website. The main themes I found were Misinformation, Inaccurate User Interaction, General Information, Not Working Pieces, and Fun/Exciting Moments.</p>
+          <p>The largest pain points were the length of the current site pages and the time-consuming process of trying to purchase tickets. The main takeaway from users was that they want a more accurate, simpler ticket-purchasing experience.</p>
+</p>
           <div class="placeholder-grid">
-            <figure class="image-placeholder" role="img" aria-label="Current website evaluation image placeholder one"><div><span>Current experience evaluation · image 1</span><small>Website screenshot, annotated audit, or observation notes.</small></div></figure>
-            <figure class="image-placeholder" role="img" aria-label="Current website evaluation image placeholder two"><div><span>Current experience evaluation · image 2</span><small>Optional second screenshot or supporting research artifact.</small></div></figure>
+            <figure class="evaluation-image"><img src="assets/cmz-zoo-current-homepage.png" alt="Cheyenne Mountain Zoo current homepage with giraffe feature imagery, navigation, and animal links"><figcaption>Current experience · Homepage navigation and animal discovery</figcaption></figure>
+            <figure class="evaluation-image"><img src="assets/cmz-zoo-interview-synthesis.png" alt="Interview synthesis board grouping visitor feedback into misinformation and confusion, user interaction, general information, fun and exciting moments, and not working"><figcaption>Current experience · Interview synthesis and usability pain points</figcaption></figure>
           </div>
-          <aside class="hMW"><p>How might we [state the visitor need or opportunity your research uncovered]?</p></aside>
+          <aside class="hMW"><p style="text-align: center">How Might We...<br>Work on defining more important moments that create less miscommunication between users?</p></aside>
         </article>
       </div>
     </section>
@@ -162,17 +169,16 @@
     <section class="section design-process" id="design" aria-labelledby="design-title">
       <div class="section-inner">
         <h2 class="section-heading" id="design-title">Design</h2>
-        <p class="section-lede">Document the progression from the problem statement through the interactive prototype. Aim for 3–5 sentences per section, except the problem statement.</p>
+        <p class="section-lede">Process of translating research insights into design solutions</p>
         <article class="chapter" id="problem-statement">
           <h3>Problem statement</h3>
-          <p class="chapter-note">Add the problem statement only</p>
-          <p class="prompt">[Write your problem statement here. You do not need to add anything else.]</p>
+          <p class="prompt">A potential zoo visitor needs to understand and purchase tickets for their visit date and time so they can visit the zoo during their trip, without navigating multiple confusing pieces of information on the ticket page.</p>
         </article>
         <article class="chapter" id="task-flow">
           <h3>Task flow</h3>
           <p class="chapter-note">3–5 sentences recommended · 1 required image</p>
           <p>Explain the primary visitor task you mapped and how the flow moves through the redesigned experience. Note key decisions, branches, or steps you simplified.</p>
-          <figure class="image-placeholder wide" role="img" aria-label="Task flow diagram placeholder"><div><span>Task flow image placeholder</span><small>Replace with the task flow diagram for your primary visitor journey.</small></div></figure>
+          <figure class="evaluation-image"><img src="assets/cmz-zoo-task-flow.png" alt="Task flow showing a visitor opening the zoo website, selecting Plan a Visit, choosing ticket dates and options, adding tickets to a cart, entering payment and ticket transfer information, and reaching final confirmation"><figcaption>Task flow · Planning a visit and purchasing tickets</figcaption></figure>
         </article>
         <article class="chapter" id="low-fidelity">
           <h3>Low fidelity wireframes</h3>
@@ -277,3 +283,6 @@
   </script>
 </body>
 </html>
+
+
+
