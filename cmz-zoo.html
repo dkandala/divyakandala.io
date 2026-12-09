@@ -1,11 +1,279 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Redesigning the Cheyenne Mountain Zoo Website</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study overview for a Cheyenne Mountain Zoo website redesign by Divya Kandala.">
+  <title>Cheyenne Mountain Zoo Website Redesign — Divya Kandala</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292326;
+      --muted: #655d61;
+      --paper: #f4ecee;
+      --white: #fffafb;
+      --accent: #4c2545;
+      --accent-light: #743f68;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f2b34c; outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 5; padding: .65rem 1rem; color: #fff; background: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; min-height: 7.8rem; margin: 0; padding: 1.4rem clamp(1.25rem, 3vw, 2.25rem); }
+    .wordmark { flex-shrink: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem clamp(1rem, 2.2vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { display: inline-block; padding: .35rem .1rem; color: #fff; font-size: .84rem; font-weight: 800; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links [aria-current="page"] { text-decoration: underline; text-underline-offset: .4rem; }
+    .menu-toggle { display: none; }
+    .hero { display: grid; min-height: min(610px, 88svh); place-items: center; padding: 9rem 1.5rem 4rem; color: #fff; text-align: center; background: radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9,23,47,.88) 0%, rgba(18,39,74,.78) 17%, transparent 45%), radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148,23,88,.9) 0%, transparent 48%), radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148,23,88,.9) 0%, transparent 48%), linear-gradient(165deg,#c56d22 0%,#b44a53 36%,#793b74 67%,#173c43 100%); }
+    .hero-content { width: min(100%, 940px); }
+    .hero-kicker { margin: 0 0 1rem; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.65rem, 7vw, 5.5rem); font-style: italic; letter-spacing: -.04em; line-height: 1.05; }
+    .hero-subtitle { max-width: 780px; margin: 1.25rem auto 0; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 700; letter-spacing: .06em; }
+    .hero-meta { margin: 1.1rem 0 0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2rem; }
+    .button { display: inline-block; min-width: 160px; padding: .8rem 1.1rem; border: 1px solid currentColor; color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+    .button:hover { color: var(--accent); background: #fff; transform: translateY(-2px); }
+    .section { padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
+    .section-inner { width: min(100%, 1080px); margin-inline: auto; }
+    .project-intro, .design-process, .reflection { background: var(--white); }
+    .section-heading { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; text-align: center; }
+    .section-lede { max-width: 790px; margin: 1rem auto 0; color: var(--muted); text-align: center; }
+    .intro-copy { max-width: 830px; margin: 1.3rem auto 0; color: var(--muted); font-size: 1.05rem; }
+    .intro-copy p { margin: 0 0 1rem; }
+    .project-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .detail { padding: 1.35rem 1.5rem; border-top: 4px solid transparent; border-image: linear-gradient(90deg,#c56d22,#b44a53,#793b74,#173c43) 1; background: #fff4f3; box-shadow: 0 12px 35px rgba(55,33,43,.07); }
+    .detail:nth-child(2) { background: #f4eff5; }
+    .detail:nth-child(3) { background: #edf4f4; }
+    .detail-label { margin: 0 0 .35rem; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .detail-value { margin: 0; font-family: var(--serif); font-size: 1.08rem; }
+    .toc { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin: 2rem 0 0; padding: 1rem; border: 1px solid #e5d8df; background: #fff; list-style: none; }
+    .toc a { color: var(--accent); font-size: .85rem; font-weight: 700; text-underline-offset: .2em; }
+    .chapter { padding-top: 2.5rem; margin-top: 2.5rem; border-top: 1px solid #e4d7dd; scroll-margin-top: 1rem; }
+    .chapter:first-of-type { margin-top: 2rem; }
+    .chapter h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; }
+    .chapter-note { margin: .45rem 0 1.15rem; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .chapter p { max-width: 850px; color: var(--muted); }
+    .prompt { padding: 1rem 1.2rem; border-left: 4px solid var(--accent-light); background: #f7f0f3; }
+    .prompt strong { color: var(--ink); }
+    .placeholder-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .placeholder-grid.single { grid-template-columns: minmax(0,1fr); }
+    .placeholder-grid.triple { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .image-placeholder { display: grid; min-height: 220px; place-items: center; margin: 0; padding: 1.25rem; border: 2px dashed #a78b9e; color: var(--accent); background: repeating-linear-gradient(135deg,#f4ecee,#f4ecee 12px,#f9f5f6 12px,#f9f5f6 24px); text-align: center; }
+    .image-placeholder.wide { min-height: 300px; }
+    .image-placeholder span { display: block; max-width: 34ch; font-weight: 800; }
+    .image-placeholder small { display: block; margin-top: .5rem; color: var(--muted); font-size: .76rem; font-weight: 400; }
+    .image-placeholder figcaption { grid-column: 1; margin-top: .7rem; color: var(--muted); font-size: .75rem; }
+    .hMW { margin: 1.5rem 0; padding: 1.5rem; color: #fff; background: #342632; text-align: center; }
+    .hMW p { margin: 0; color: #f2b34c; font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; }
+    .prototype-link { display: inline-block; margin-top: .5rem; padding: .8rem 1.1rem; border: 1px solid var(--accent); color: var(--accent); font-weight: 800; text-decoration: none; }
+    .prototype-link:hover { color: #fff; background: var(--accent); }
+    .reflection { background: #f8e2e5; }
+    .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
+    .site-footer p { width: 100%; margin: 0; }
+    @media (max-width: 760px) {
+      .site-header { min-height: 0; gap: 1rem; padding: 1rem 1.25rem; }
+      .menu-toggle { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin-left: auto; padding: .55rem; border: 1px solid #fff; border-radius: 3px; color: #fff; background: transparent; cursor: pointer; }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open { display: block; padding: .45rem 1rem .7rem; border: 1px solid rgba(41,29,29,.14); border-radius: 8px; background: var(--white); box-shadow: 0 14px 30px rgba(41,29,29,.16); }
+      .nav-links { display: grid; justify-content: stretch; gap: 0; margin: 0; padding: .6rem 0 0; border-top: 1px solid rgba(41,29,29,.35); }
+      .nav-links a { display: block; padding: .7rem 0; color: var(--ink); font-size: .72rem; }
+      .hero { min-height: 480px; padding: 8rem 1.25rem 3rem; }
+      .project-details, .placeholder-grid.triple { grid-template-columns: 1fr; }
+      .placeholder-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
 </head>
 <body>
-    
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Divya Kandala</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="project-work.html" aria-current="page">My Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-content">
+        <p class="hero-kicker">UX / Web Design · Case Study</p>
+        <h1 id="project-title">Redesigning the Cheyenne Mountain Zoo Website</h1>
+        <p class="hero-subtitle">A research-led redesign concept for a clearer, more welcoming zoo visit planning experience.</p>
+        <p class="hero-meta">Project overview · Draft in progress</p>
+        <div class="actions"><a class="button" href="project-work.html">Back to My Work</a></div>
+      </div>
+    </section>
+
+    <section class="section project-intro" aria-labelledby="overview-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="overview-title">Project Overview</h2>
+        <div class="intro-copy">
+          <p><strong>Project summary (draft this in 2–3 sentences):</strong> Describe the Cheyenne Mountain Zoo website redesign, why improving the visitor experience mattered, and the outcome of the project. Use this as the quick “too long; didn’t read” recap.</p>
+          <p><strong>My role (draft this in 1–2 sentences):</strong> Name your responsibilities across research, UX, visual design, prototyping, and evaluation, and note whether you worked independently or with a team.</p>
+          <p><strong>Challenge (draft this in 2–3 sentences):</strong> Explain the problem you set out to solve and the limits you worked within, such as time, project scope, tools, or access to users.</p>
+        </div>
+        <div class="project-details" aria-label="Project details">
+          <article class="detail"><p class="detail-label">Role</p><p class="detail-value">[Add your role and responsibilities]</p></article>
+          <article class="detail"><p class="detail-label">Project context</p><p class="detail-value">[Add course / team / timeline]</p></article>
+          <article class="detail"><p class="detail-label">Deliverable</p><p class="detail-value">Responsive website redesign and prototype</p></article>
+        </div>
+        <figure class="image-placeholder wide" role="img" aria-label="Cover image placeholder for the Cheyenne Mountain Zoo redesign project"><div><span>Cover image placeholder</span><small>Replace with a strong hero image of the redesigned experience or zoo website.</small></div></figure>
+        <nav aria-label="Case study sections">
+          <ul class="toc">
+            <li><a href="#research">01 · Research</a></li><li><a href="#design">02 · Design</a></li><li><a href="#evaluation">03 · Evaluation &amp; results</a></li><li><a href="#reflection">04 · Reflection</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="research-title">Research</h2>
+        <p class="section-lede">Summarize each bolded area in approximately 3–5 sentences once your findings are ready.</p>
+        <article class="chapter" id="usability-review">
+          <h3>Usability testing of current experience</h3>
+          <p class="chapter-note">Current site evaluation · 3–5 sentences recommended</p>
+          <p>Describe what you did to evaluate the existing Cheyenne Mountain Zoo website. Record the key pain points you found and the opportunities those findings suggested. Include the pages, tasks, or evaluation approach you focused on.</p>
+          <p class="prompt"><strong>Writing prompts:</strong> What did you do? What pain points did you identify? What key opportunities did you uncover?</p>
+          <div class="placeholder-grid">
+            <figure class="image-placeholder" role="img" aria-label="Current website evaluation image placeholder one"><div><span>Current experience evaluation · image 1</span><small>Website screenshot, annotated audit, or observation notes.</small></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Current website evaluation image placeholder two"><div><span>Current experience evaluation · image 2</span><small>Optional second screenshot or supporting research artifact.</small></div></figure>
+          </div>
+          <aside class="hMW"><p>How might we [state the visitor need or opportunity your research uncovered]?</p></aside>
+        </article>
+      </div>
+    </section>
+
+    <section class="section design-process" id="design" aria-labelledby="design-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="design-title">Design</h2>
+        <p class="section-lede">Document the progression from the problem statement through the interactive prototype. Aim for 3–5 sentences per section, except the problem statement.</p>
+        <article class="chapter" id="problem-statement">
+          <h3>Problem statement</h3>
+          <p class="chapter-note">Add the problem statement only</p>
+          <p class="prompt">[Write your problem statement here. You do not need to add anything else.]</p>
+        </article>
+        <article class="chapter" id="task-flow">
+          <h3>Task flow</h3>
+          <p class="chapter-note">3–5 sentences recommended · 1 required image</p>
+          <p>Explain the primary visitor task you mapped and how the flow moves through the redesigned experience. Note key decisions, branches, or steps you simplified.</p>
+          <figure class="image-placeholder wide" role="img" aria-label="Task flow diagram placeholder"><div><span>Task flow image placeholder</span><small>Replace with the task flow diagram for your primary visitor journey.</small></div></figure>
+        </article>
+        <article class="chapter" id="low-fidelity">
+          <h3>Low fidelity wireframes</h3>
+          <p class="chapter-note">3–5 sentences recommended · 4–6 screens required</p>
+          <p>Describe how you translated the task flow into early screen layouts. Note the content hierarchy and navigation decisions you explored at this stage.</p>
+          <div class="placeholder-grid triple">
+            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen one"><div><span>Low fidelity · screen 1</span><small>Use the same screen set throughout.</small></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen two"><div><span>Low fidelity · screen 2</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen three"><div><span>Low fidelity · screen 3</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Low fidelity wireframes placeholder screen four"><div><span>Low fidelity · screen 4</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional low fidelity wireframes placeholder screen five"><div><span>Low fidelity · screen 5 (optional)</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional low fidelity wireframes placeholder screen six"><div><span>Low fidelity · screen 6 (optional)</span></div></figure>
+          </div>
+        </article>
+        <article class="chapter" id="mid-fidelity">
+          <h3>Mid fidelity wireframes</h3>
+          <p class="chapter-note">3–5 sentences recommended · same 4–6 screens</p>
+          <p>Describe what changed as you refined the layouts, content, and interactions. Call out which ideas from the low fidelity stage you kept or adjusted.</p>
+          <div class="placeholder-grid triple">
+            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen one"><div><span>Mid fidelity · screen 1</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen two"><div><span>Mid fidelity · screen 2</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen three"><div><span>Mid fidelity · screen 3</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Mid fidelity wireframes placeholder screen four"><div><span>Mid fidelity · screen 4</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional mid fidelity wireframes placeholder screen five"><div><span>Mid fidelity · screen 5 (optional)</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional mid fidelity wireframes placeholder screen six"><div><span>Mid fidelity · screen 6 (optional)</span></div></figure>
+          </div>
+        </article>
+        <article class="chapter" id="high-fidelity">
+          <h3>High fidelity interactive prototype</h3>
+          <p class="chapter-note">3–5 sentences recommended · prototype link and same 4–6 screens required</p>
+          <p>Explain how the final visual system and interactions support the visitor task. Add the shareable prototype URL and note the most important interaction to try.</p>
+          <p><a class="prototype-link" href="#high-fidelity" aria-label="Add your prototype link here">[Add prototype link]</a></p>
+          <div class="placeholder-grid triple">
+            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen one"><div><span>High fidelity · screen 1</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen two"><div><span>High fidelity · screen 2</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen three"><div><span>High fidelity · screen 3</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="High fidelity prototype placeholder screen four"><div><span>High fidelity · screen 4</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional high fidelity prototype placeholder screen five"><div><span>High fidelity · screen 5 (optional)</span></div></figure>
+            <figure class="image-placeholder" role="img" aria-label="Optional high fidelity prototype placeholder screen six"><div><span>High fidelity · screen 6 (optional)</span></div></figure>
+          </div>
+        </article>
+        <article class="chapter" id="instructor-feedback">
+          <h3>Instructor feedback</h3>
+          <p class="chapter-note">3–5 sentences recommended · before-and-after image optional</p>
+          <p>Summarize the design feedback you received during the process and explain which changes you made in response. Connect each change to the feedback that prompted it.</p>
+          <p class="prompt"><strong>Writing prompts:</strong> What design feedback did you receive? What did you change based on that feedback?</p>
+          <figure class="image-placeholder" role="img" aria-label="Optional before and after design comparison placeholder"><div><span>Optional before-and-after comparison</span><small>Show one meaningful change made after instructor feedback.</small></div></figure>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="evaluation-title">Evaluation &amp; Results</h2>
+        <p class="section-lede">Summarize each area in approximately 3–5 sentences and connect findings to the design changes.</p>
+        <article class="chapter" id="user-testing">
+          <h3>User testing process and pain points</h3>
+          <p class="chapter-note">3–5 sentences recommended · 1 required image</p>
+          <p>Describe your testing process, including who tested, what task or scenario they attempted, and how you gathered feedback. Summarize the key pain points participants identified.</p>
+          <p class="prompt"><strong>Writing prompts:</strong> What was your testing process? What were the key pain points users identified?</p>
+          <figure class="image-placeholder" role="img" aria-label="User testing process image placeholder"><div><span>User testing process image</span><small>Discussion guide, test notes, or a participant completing a test.</small></div></figure>
+        </article>
+        <article class="chapter" id="updates">
+          <h3>Updates</h3>
+          <p class="chapter-note">3–5 sentences recommended</p>
+          <p>Explain how you changed the design to address the pain points users identified. Describe the before-and-after experience and why the updates better support visitors.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reflection" id="reflection" aria-labelledby="reflection-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="reflection-title">Reflection</h2>
+        <article class="chapter" id="future-plans">
+          <h3>Future plans</h3>
+          <p class="chapter-note">At least 3 sentences required</p>
+          <p>Describe the next steps you would take to improve or validate the redesign. Include what you would explore with more time, such as further user research, accessibility checks, additional screens, or another round of testing.</p>
+        </article>
+        <article class="chapter" id="conclusion">
+          <h3>Conclusion</h3>
+          <p class="chapter-note">At least 3 sentences required</p>
+          <p>Close with the key takeaways from the project and the most useful lessons you learned. Reflect on how the research, design decisions, and evaluation shaped the final experience.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© 2026 Divya Kandala · Creative work, research, and design.</p></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#primary-navigation');
+    function setMenuOpen(isOpen) {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      siteNav.classList.toggle('is-open', isOpen);
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+    siteNav.addEventListener('click', event => { if (event.target.closest('a')) setMenuOpen(false); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenuOpen(false); menuButton.focus(); }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) setMenuOpen(false); });
+  </script>
 </body>
 </html>
