@@ -42,6 +42,8 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
     .section { padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
     .section-inner { width: min(100%, 1080px); margin-inline: auto; }
     .story { background: var(--white); }
+    .story-layout { display: grid; grid-template-columns: minmax(220px, 320px) minmax(0, 1fr); align-items: center; gap: clamp(2rem, 5vw, 4rem); margin-top: 2rem; }
+    .headshot { display: block; width: 100%; aspect-ratio: 4 / 5; border-radius: 48% 48% 8px 8px; object-fit: cover; object-position: center 35%; box-shadow: 0 18px 45px rgba(41, 29, 29, .16); }
     .section-heading { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; text-align: center; }
     .story-copy { max-width: 800px; margin: 1.5rem auto 0; color: var(--muted); font-size: 1.05rem; }
     .story-copy p { margin: 0 0 1.1rem; }
@@ -80,6 +82,8 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
       .nav-links li { border: 0; }
       .nav-links a { display: block; padding: .7rem 0; font-size: .72rem; }
       .hero { min-height: 360px; padding: 8rem 1.25rem 3rem; }
+      .story-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
+      .headshot { width: min(100%, 300px); margin-inline: auto; }
       .photo-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 125px; gap: .65rem; }
       .photo-slot { min-height: 125px; }
     }
@@ -148,28 +152,20 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
     <section class="section story" aria-labelledby="story-title">
       <div class="section-inner">
         <h2 class="section-heading" id="story-title">Art, Technology, and Human Experience</h2>
+        <div class="story-layout">
+        <img class="headshot" src="assets/Professional%20Headshot.JPG" alt="Professional headshot of Divya Kandala">
         <div class="story-copy">
           <p>Growing up, I was always drawn to creating through various mediums: drawing, painting, or hands-on projects. I took art classes outside of school and consistently chose art over other electives. My love for design became a defining part of who I am.</p>
           <p>While art was my starting point, I became increasingly intrigued by the intersection of creativity and technology. This led me to explore Information Science, where I discovered my passion for coding, front-end development, and user experience design. From crafting meeting posts as Marketing Chair of the Telugu Student Association to prototyping apps in Figma during my interaction design class, I found joy in blending aesthetics with functionality.</p>
           <p>Over time, I’ve expanded my skills to include Python programming, data ecosystems, and user research. I aspire to design intuitive, accessible, and impactful digital experiences that enhance how we interact with technology. I’m looking to pursue a User Experience Designer or Research role where I can continue to grow professionally.</p>
           <p>Take a look at my portfolio to see how I bring ideas to life at the intersection of art and technology.</p>
         </div>
+        </div>
         <div class="story-actions"><a class="button" href="index.html#work">View my work</a><a class="button" href="contact.html">Get in touch</a></div>
       </div>
     </section>
     <!-- Replace a photo-slot block with a linked image: <a class="photo-slot" href="https://photo-page-url"><img class="photo-slot" src="https://image-file-url" alt="A short description of the photo"></a> -->
-    <section class="section collage-section" aria-labelledby="creative-collage-title">
-      <div class="section-inner">
-        <h2 class="section-heading" id="creative-collage-title">A Creative Life</h2>
-        <p class="collage-intro">A place for the art, ideas, and little projects that keep me creating. Replace any tile with a link to one of your photos.</p>
-        <div class="photo-collage" aria-label="Creative life photo collage placeholders">
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: art and making"><span>Art &amp; making</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: design process"><span>Design process</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: creative projects"><span>Creative projects</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: favorite details"><span>Favorite details</span></div>
-        </div>
-      </div>
-    </section>
+
     <section class="section collage-section" aria-labelledby="life-collage-title">
       <div class="section-inner">
         <h2 class="section-heading" id="life-collage-title">Life Beyond the Screen</h2>
