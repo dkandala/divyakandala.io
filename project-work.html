@@ -527,7 +527,41 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
       .project-jump { gap: .5rem; }
       .project-jump a { font-size: .66rem; }
     }
-    </style>
+    .site-footer {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      min-height: 18rem;
+      justify-content: flex-end;
+      gap: .45rem;
+      padding: 2rem 1.25rem 1.5rem;
+      background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("assets/paris-footer.png");
+      background-position: center, 50% 54%;
+      background-size: cover, 104% auto;
+      animation: footer-sky-drift 32s ease-in-out infinite alternate;
+    }
+    .site-footer > * { position: relative; z-index: 1; }
+    .site-footer::before {
+      position: absolute;
+      z-index: 0;
+      inset: 0;
+      content: "";
+      pointer-events: none;
+      background: radial-gradient(1px 1px at 16% 28%, rgba(255, 238, 182, .9) 50%, transparent 100%), radial-gradient(2px 2px at 72% 19%, rgba(255, 221, 148, .8) 50%, transparent 100%), radial-gradient(1px 1px at 88% 42%, rgba(255, 244, 211, .9) 50%, transparent 100%);
+      animation: footer-starlight 4.5s ease-in-out infinite alternate;
+    }
+    @keyframes footer-sky-drift {
+      from { background-position: center, 48% 54%; }
+      to { background-position: center, 52% 54%; }
+    }
+    @keyframes footer-starlight { from { opacity: .35; } to { opacity: 1; } }
+    @media (max-width: 760px) {
+      .site-footer { min-height: 15rem; background-size: cover, auto 100%; background-position: center, 43% 54%; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .site-footer, .site-footer::before { animation: none; }
+    }
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
