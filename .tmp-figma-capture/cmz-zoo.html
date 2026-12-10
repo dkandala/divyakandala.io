@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Case study overview for a Cheyenne Mountain Zoo website redesign by Divya Kandala.">
+  <title>Cheyenne Mountain Zoo Website Redesign — Divya Kandala</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292326;
+      --muted: #655d61;
+      --paper: #f4ecee;
+      --white: #fffafb;
+      --accent: #4c2545;
+      --accent-light: #743f68;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f2b34c; outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 5; padding: .65rem 1rem; color: #fff; background: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: 100%; min-height: 7.8rem; margin: 0; padding: 1.4rem clamp(1.25rem, 3vw, 2.25rem); }
+    .wordmark { flex-shrink: 0; color: #fff; font-family: var(--serif); font-size: clamp(1.25rem, 2vw, 1.55rem); font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .5rem clamp(1rem, 2.2vw, 2.4rem); margin: 0; padding: 0; list-style: none; }
+    .nav-links a { display: inline-block; padding: .35rem .1rem; color: #fff; font-size: .84rem; font-weight: 800; letter-spacing: .13em; text-decoration: none; text-transform: uppercase; }
+    .nav-links a:hover, .nav-links a:focus-visible, .nav-links [aria-current="page"] { text-decoration: underline; text-underline-offset: .4rem; }
+    .menu-toggle { display: none; }
+    .hero { display: grid; min-height: min(610px, 88svh); place-items: center; padding: 9rem 1.5rem 4rem; color: #fff; text-align: center; background: radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9,23,47,.88) 0%, rgba(18,39,74,.78) 17%, transparent 45%), radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148,23,88,.9) 0%, transparent 48%), radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148,23,88,.9) 0%, transparent 48%), linear-gradient(165deg,#c56d22 0%,#b44a53 36%,#793b74 67%,#173c43 100%); }
+    .hero-content { width: min(100%, 940px); }
+    .hero-kicker { margin: 0 0 1rem; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
+    h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.65rem, 7vw, 5.5rem); font-style: italic; letter-spacing: -.04em; line-height: 1.05; }
+    .hero-subtitle { max-width: 780px; margin: 1.25rem auto 0; font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 700; letter-spacing: .06em; }
+    .hero-meta { margin: 1.1rem 0 0; font-size: .78rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+    .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .9rem; margin-top: 2rem; }
+    .button { display: inline-block; min-width: 160px; padding: .8rem 1.1rem; border: 1px solid currentColor; color: #fff; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-align: center; text-decoration: none; text-transform: uppercase; transition: background-color .2s ease, color .2s ease, transform .2s ease; }
+    .button:hover { color: var(--accent); background: #fff; transform: translateY(-2px); }
+    .section { padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; }
+    .section-inner { width: min(100%, 1080px); margin-inline: auto; }
+    .project-intro, .design-process, .reflection { background: var(--white); }
+    .section-heading { margin: 0; font-family: var(--serif); font-size: clamp(2.1rem, 5vw, 3.2rem); line-height: 1.1; text-align: center; }
+    .section-lede { max-width: 790px; margin: 1rem auto 0; color: var(--muted); text-align: center; }
+    .intro-copy { max-width: 830px; margin: 1.3rem auto 0; color: var(--muted); font-size: 1.05rem; }
+    .intro-copy p { margin: 0 0 1rem; }
+    .project-details { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2.5rem; }
+    .detail { padding: 1.35rem 1.5rem; border-top: 4px solid transparent; border-image: linear-gradient(90deg,#c56d22,#b44a53,#793b74,#173c43) 1; background: #fff4f3; box-shadow: 0 12px 35px rgba(55,33,43,.07); }
+    .detail:nth-child(2) { background: #f4eff5; }
+    .detail:nth-child(3) { background: #edf4f4; }
+    .detail-label { margin: 0 0 .35rem; color: var(--accent); font-size: .68rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .detail-value { margin: 0; font-family: var(--serif); font-size: 1.08rem; }
+    .toc { display: flex; flex-wrap: wrap; justify-content: center; gap: .5rem 1.25rem; margin: 2rem 0 0; padding: 1rem; border: 1px solid #e5d8df; background: #fff; list-style: none; }
+    .toc a { color: var(--accent); font-size: .85rem; font-weight: 700; text-underline-offset: .2em; }
+    .chapter { padding-top: 2.5rem; margin-top: 2.5rem; border-top: 1px solid #e4d7dd; scroll-margin-top: 1rem; }
+    .chapter:first-of-type { margin-top: 2rem; }
+    .chapter h3 { margin: 0; font-family: var(--serif); font-size: clamp(1.55rem, 3vw, 2.1rem); line-height: 1.2; }
+    .chapter-note { margin: .45rem 0 1.15rem; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .chapter p { max-width: 850px; color: var(--muted); }
+    .prompt { padding: 1rem 1.2rem; border-left: 4px solid var(--accent-light); background: #f7f0f3; }
+    .prompt strong { color: var(--ink); }
+    .placeholder-grid { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 1rem; margin-top: 1.5rem; }
+    .placeholder-grid.single { grid-template-columns: minmax(0,1fr); }
+    .placeholder-grid.triple { grid-template-columns: repeat(3,minmax(0,1fr)); }
+    .cover-image { margin: 2rem 0 0; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.12); }
+    .cover-image img { display: block; width: 100%; max-height: 620px; object-fit: cover; object-position: top center; }
+    .cover-image figcaption { padding: .75rem 1rem; color: var(--muted); font-size: .78rem; }
+    .process-image { margin: 0; padding: .75rem; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.1); }
+    .process-image img { display: block; width: 100%; height: auto; }
+    .low-fidelity-gallery .process-image img { transform: rotate(180deg); }
+    .process-image figcaption { padding: .8rem .35rem .2rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
+    .evaluation-image { margin: 0; padding: .75rem; background: var(--white); box-shadow: 0 12px 35px rgba(55,33,43,.1); }
+    .evaluation-image img { display: block; width: 100%; height: auto; }
+    .evaluation-image figcaption { padding: .8rem .35rem .2rem; color: var(--accent); font-size: .75rem; font-weight: 700; }
+    .image-placeholder { display: grid; min-height: 220px; place-items: center; margin: 0; padding: 1.25rem; border: 2px dashed #a78b9e; color: var(--accent); background: repeating-linear-gradient(135deg,#f4ecee,#f4ecee 12px,#f9f5f6 12px,#f9f5f6 24px); text-align: center; }
+    .image-placeholder.wide { min-height: 300px; }
+    .image-placeholder span { display: block; max-width: 34ch; font-weight: 800; }
+    .image-placeholder small { display: block; margin-top: .5rem; color: var(--muted); font-size: .76rem; font-weight: 400; }
+    .image-placeholder figcaption { grid-column: 1; margin-top: .7rem; color: var(--muted); font-size: .75rem; }
+    .hMW { width: min(100%, 860px); margin: 1.5rem auto; padding: 1.5rem; color: #fff; background: #342632; text-align: center; }
+    .hMW p { margin: 0; color: #f2b34c; font-family: var(--serif); font-size: clamp(1.35rem, 3vw, 2rem); font-weight: 700; }
+    .prototype-link { display: inline-block; margin-top: .5rem; padding: .8rem 1.1rem; border: 1px solid var(--accent); color: var(--accent); font-weight: 800; text-decoration: none; }
+    .prototype-link:hover { color: #fff; background: var(--accent); }
+    .reflection { background: #f8e2e5; }
+    .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
+    .site-footer p { width: 100%; margin: 0; }
+    @media (max-width: 760px) {
+      .site-header { min-height: 0; gap: 1rem; padding: 1rem 1.25rem; }
+      .menu-toggle { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin-left: auto; padding: .55rem; border: 1px solid #fff; border-radius: 3px; color: #fff; background: transparent; cursor: pointer; }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open { display: block; padding: .45rem 1rem .7rem; border: 1px solid rgba(41,29,29,.14); border-radius: 8px; background: var(--white); box-shadow: 0 14px 30px rgba(41,29,29,.16); }
+      .nav-links { display: grid; justify-content: stretch; gap: 0; margin: 0; padding: .6rem 0 0; border-top: 1px solid rgba(41,29,29,.35); }
+      .nav-links a { display: block; padding: .7rem 0; color: var(--ink); font-size: .72rem; }
+      .hero { min-height: 480px; padding: 8rem 1.25rem 3rem; }
+      .project-details, .placeholder-grid.triple { grid-template-columns: 1fr; }
+      .placeholder-grid { grid-template-columns: 1fr; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Divya Kandala</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation"><span></span><span></span><span></span></button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="project-work.html" aria-current="page">My Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+  <main id="main">
+    <section class="hero" aria-labelledby="project-title">
+      <div class="hero-content">
+        <h1 id="project-title">Redesigning the Cheyenne Mountain Zoo Website</h1>
+        <p class="hero-subtitle">A research-led redesign concept for a clearer, more welcoming zoo visit planning experience.</p>
+        <div class="actions"><a class="button" href="project-work.html">Back to My Work</a></div>
+      </div>
+    </section>
+
+    <section class="section project-intro" aria-labelledby="overview-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="overview-title">Project Overview</h2>
+        <div class="intro-copy">
+          <p><strong>Project summary:</strong> I redesigned the Cheyenne Mountain Zoo website in Colorado Springs, CO. The current site had multiple complications in information architecture and challenging navigation issues due to loads of misinformation and content. My redesign process focused on improving the usability and interaction between the site and users, and also the visual hierarchy of information to showcase a simplified user experience while still maintaining the zoo’s engaging and exciting persona. </p>
+          <p><strong>My role:</strong> I worked independently as the UX designer and researcher, completing the end-to-end process of redesigning this site. As the designer, I completed low-, mid-, and high-fidelity prototypes in Figma. As the researcher, I conducted five different usability tests before the design process, and three user tests between my two high-fidelity prototypes. </p>
+          <p><strong>Challenge:</strong> For my redesign of the CMZ site, I aimed to solve the problem of updating the flow of finding and purchasing tickets to the zoo. The current experience state was hard to use and led to points of misinformation and miscommunication for users. A limitation I encountered throughout this redesign was designing simplified components for the purchasing section of the site within a limited timeframe. </p>
+        </div>
+        <div class="project-details" aria-label="Project details">
+          <article class="detail"><p class="detail-label">Role</p><p class="detail-value">UX/UI Researcher and Designer</p></article>
+          <article class="detail"><p class="detail-label">Project Timeline</p><p class="detail-value">August 2026 - December 2026</p></article>
+          <article class="detail"><p class="detail-label">Deliverable</p><p class="detail-value">Responsive website redesign and prototype</p></article>
+        </div>
+        <figure class="cover-image"><img src="assets/cmz-zoo-redesign-cover.png" alt="Cheyenne Mountain Zoo redesigned homepage featuring a giraffe and zebras in a savanna habitat, with navigation and featured experiences"><figcaption>Cheyenne Mountain Zoo redesign · Homepage cover</figcaption></figure>
+        <nav aria-label="Case study sections">
+          <ul class="toc">
+            <li><a href="#research">01 · Research</a></li><li><a href="#design">02 · Design</a></li><li><a href="#evaluation">03 · Evaluation &amp; results</a></li><li><a href="#reflection">04 · Reflection</a></li>
+          </ul>
+        </nav>
+      </div>
+    </section>
+
+    <section class="section" id="research" aria-labelledby="research-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="research-title">Research</h2>
+        <article class="chapter" id="usability-review">
+          <h3>Usability testing of current experience</h3>
+          <p>Before taking a jump into redesigning, I conducted five usability tests on the current state of the Cheyenne Mountain Zoo (CMZ) website. The usability test asked the users to follow the steps to “purchase non-member tickets for a time slot on October 21st for 11:00 am entry”. From my usability testing data, I created an affinity map to help understand multiple themes of what users would like to see when visiting the CMZ website. The main themes I found were Misinformation, Inaccurate User Interaction, General Information, Not Working Pieces, and Fun/Exciting Moments.</p>
+          <p>The largest pain points were the length of the current site pages and the time-consuming process of trying to purchase tickets. The main takeaway from users was that they want a more accurate, simpler ticket-purchasing experience.</p>
+</p>
+          <div class="placeholder-grid">
+            <figure class="evaluation-image"><img src="assets/cmz-zoo-current-homepage.png" alt="Cheyenne Mountain Zoo current homepage with giraffe feature imagery, navigation, and animal links"><figcaption>Current experience · Homepage navigation and animal discovery</figcaption></figure>
+            <figure class="evaluation-image"><img src="assets/cmz-zoo-interview-synthesis.png" alt="Interview synthesis board grouping visitor feedback into misinformation and confusion, user interaction, general information, fun and exciting moments, and not working"><figcaption>Current experience · Interview synthesis and usability pain points</figcaption></figure>
+          </div>
+          <aside class="hMW"><p style="text-align: center">How Might We...<br>Work on defining more important moments that create less miscommunication between users?</p></aside>
+        </article>
+      </div>
+    </section>
+
+    <section class="section design-process" id="design" aria-labelledby="design-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="design-title">Design</h2>
+        <article class="chapter" id="problem-statement">
+          <h3>Problem statement</h3>
+          <p class="prompt">A potential zoo visitor needs to understand and purchase tickets for their visit date and time so they can visit the zoo during their trip, without navigating multiple confusing pieces of information on the ticket page.</p>
+        </article>
+        <article class="chapter" id="task-flow">
+          <h3>Task flow</h3>
+          <p>After analyzing my usability testing data and finalizing my problem statement, I created a new proposed task flow for purchasing admission tickets. My goal was to minimize the amount of pages as much as possible with minimal & correct information. </p>
+          <figure class="evaluation-image"><img src="assets/cmz-zoo-task-flow.png" alt="Task flow showing a visitor opening the zoo website, selecting Plan a Visit, choosing ticket dates and options, adding tickets to a cart, entering payment and ticket transfer information, and reaching final confirmation"><figcaption>Task flow · Planning a visit and purchasing tickets</figcaption></figure>
+        </article>
+        <article class="chapter" id="low-fidelity">
+          <h3>Low fidelity wireframes</h3>
+          <p>For low-fidelity, I sketched out my proposed user flow and ideated the possible different design choices I could make with the homepage and the possible ticket purchasing flow, along with the events page. My goal was to have simplified interactions and consolidate the amount of information whilst still keeping the “exciting” character of the CMZ zoo.</p>
+          <div class="placeholder-grid triple low-fidelity-gallery">
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-1.png" alt="Hand-drawn low fidelity wireframe for the Cheyenne Mountain Zoo homepage, photographed upside down"><figcaption>Low fidelity wireframe · Homepage</figcaption></figure>
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-2.png" alt="Hand-drawn low fidelity wireframe for the zoo events page, photographed upside down"><figcaption>Low fidelity wireframe · Events page</figcaption></figure>
+            <figure class="process-image"><img src="assets/cmz-zoo-low-fidelity-3.png" alt="Photo of a paper sheet with a small portion of a hand-drawn low fidelity wireframe visible near the bottom"><figcaption>Low fidelity wireframe · Additional page sketch</figcaption></figure>
+          </div>
+        </article>
+        <article class="chapter" id="mid-fidelity">
+          <h3>Mid fidelity wireframes</h3>
+          <p>My mid-fidelity wireframes focus on bringing my low-fidelity ideas to life in Figma. I created prototypes of individual components that I wanted on the page, keeping all design choices minimal until high-fidelity. I solidified my choices on keeping the ticket purchasing flow pages minimal and also highlighted and described information in more depth, such as the member options/descriptions. I wanted to focus on the main design to have a simplified approach and add in fun components such as images to bigger areas/bodies of space on the page. </p>
+          <div class="placeholder-grid triple mid-fidelity-gallery">
+            <figure class="process-image"><img src="assets/Flowname%20-%20D1.png" alt="Mid fidelity zoo redesign screen D1"><figcaption>Mid fidelity screen · D1</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D2.png" alt="Mid fidelity zoo redesign screen D2"><figcaption>Mid fidelity screen · D2</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D3.png" alt="Mid fidelity zoo redesign screen D3"><figcaption>Mid fidelity screen · D3</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D4.png" alt="Mid fidelity zoo redesign screen D4"><figcaption>Mid fidelity screen · D4</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D5.png" alt="Mid fidelity zoo redesign screen D5"><figcaption>Mid fidelity screen · D5</figcaption></figure>
+            <figure class="process-image"><img src="assets/Flowname%20-%20D6.png" alt="Mid fidelity zoo redesign screen D6"><figcaption>Mid fidelity screen · D6</figcaption></figure>
+          </div>
+        </article>
+        <article class="chapter" id="high-fidelity">
+          <h3>High-fidelity interactive prototype</h3>
+          <p>After completing my mid-fidelity and focusing on feedback and discussions I had with my peers, I updated aspects of my mid-fidelity design in Figma and implemented my design system and focus of interaction to then create my high-fidelity prototype. I created two different versions of my high-fidelity based on user & instructor feedback. The majority of my work in high-fidelity was to capture the streamlined & simplified ticket purchasing process and add in the spark of CMZ’s character. </p>
+          <p>Explore the final zoo redesign screens below or open the interactive Figma prototype.</p>
+          <p><a class="prototype-link" href="https://www.figma.com/proto/dgakY9Ps1CW0LpIWtVm7Se/UX1-Fall-2026-Template---Divya?node-id=1-65&viewport=509%2C149%2C0.07&t=tLQMV9Ql7pYvpvr3-1&scaling=min-zoom&content-scaling=fixed&page-id=1%3A61&starting-point-node-id=1%3A65" aria-label="Open the final zoo redesign prototype in Figma">Final Prototype</a></p>
+          <div class="placeholder-grid triple high-fidelity-gallery">
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D1.png" alt="High-fidelity zoo redesign screen D1" loading="lazy"><figcaption>High-fidelity screen · D1</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D2.png" alt="High-fidelity zoo redesign screen D2" loading="lazy"><figcaption>High-fidelity screen · D2</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D3.png" alt="High-fidelity zoo redesign screen D3" loading="lazy"><figcaption>High-fidelity screen · D3</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D4.png" alt="High-fidelity zoo redesign screen D4" loading="lazy"><figcaption>High-fidelity screen · D4</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D6.png" alt="High-fidelity zoo redesign screen D6" loading="lazy"><figcaption>High-fidelity screen · D6</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D7.png" alt="High-fidelity zoo redesign screen D7" loading="lazy"><figcaption>High-fidelity screen · D7</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D8.png" alt="High-fidelity zoo redesign screen D8" loading="lazy"><figcaption>High-fidelity screen · D8</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20D9.png" alt="High-fidelity zoo redesign screen D9" loading="lazy"><figcaption>High-fidelity screen · D9</figcaption></figure>
+            <figure class="process-image"><img src="assets/high-fidelity/Flowname%20-%20extra%20frame.png" alt="Additional high-fidelity zoo redesign screen" loading="lazy"><figcaption>High-fidelity screen · Extra frame</figcaption></figure>
+          </div>
+        </article>
+        <article class="chapter" id="instructor-feedback">
+          <h3>Instructor feedback</h3>
+          <p>After revising my high-fidelity through user testing, peer feedback, and instructor feedback, the main points of feedback I was given was to focus on making sure all components were properly spaced, had met industry standards, and also were completed to a high-fidelity mark. I was having trouble with iterating a design for my site footer and received feedback which was helpful in keeping it short and also not adding too much styling. I revised my high-fidelity design to make sure all information was snapped to the grid accordingly. </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="evaluation" aria-labelledby="evaluation-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="evaluation-title">Evaluation &amp; Results</h2>
+        <article class="chapter" id="user-testing">
+          <h3>User testing process and pain points</h3>
+          <p>After creating my initial version1 of my CMZ site redesign, I conducted more user testing with three new users. I followed a similar methodology to my previous usability testing guide, where I would guide my users to complete the presented task of purchasing tickets to the Cheyenne Mountain Zoo for October 21st at 11:00 am. The majority of my pain points were reflected in having clunky sets of information or too many “interactive states”. I received feedback on keeping my spacing concise and clear and also focusing on differentiating color changes between frames.</p>
+          <figure class="evaluation-image"><img src="assets/cmz-zoo-user-testing-notes.png" alt="User testing summary notes describing participant feedback on navigation links, text spacing, footer design, consistent ticket purchase styling, and finding experience details"><figcaption>User testing process · Participant feedback and main pain points</figcaption></figure>
+        </article>
+        <article class="chapter" id="updates">
+          <h3>Updates</h3>
+          <p>Updates I made based on my user testing feedback were focusing on the finalized design of the site header and footer, focusing on keeping a consistent color scheme and background to keep a simplified look. I also made sure to update areas with images and text to highlight the text rather than the image. Another implementation I made was making sure all information was sectioned properly and sized according to industry standards.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section reflection" id="reflection" aria-labelledby="reflection-title">
+      <div class="section-inner">
+        <h2 class="section-heading" id="reflection-title">Reflection</h2>
+        <article class="chapter" id="future-plans">
+          <h3>Future plans</h3>
+          <p>If had more time to complete this redesign, I would love to try and add more interactive states such as the hover state over the different time and date options; I would also love to add in more developer areas such as queuing in the interactive areas like text inputs, etc. I want to get more involved with having different iterations of designs and focusing on different steps of a design sprint. </p>
+        </article>
+        <article class="chapter" id="conclusion">
+          <h3>Conclusion</h3>
+          <p>After conducting this redesign from start to finish in the last 16 weeks, I found that my main takeaways included having more of an emphasis on information architecture, creative outputs must not overstep information, and design doesn’t end after the prototyping process. There are so many different approaches I would want to take this project in, but the main areas where I felt I focused were trying to highlight and display the information on the site in a simplified way to users, since that is what most users are looking for. The main pain point from my interviews changed the way I approached my final design, especially in trying to create the most “fun”/”exciting” redesign; I chose to focus on creating a website that highlighted the information more clearly. </p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer"><p>© 2026 Divya Kandala · Creative work, research, and design.</p></footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#primary-navigation');
+    function setMenuOpen(isOpen) {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      siteNav.classList.toggle('is-open', isOpen);
+    }
+    menuButton.addEventListener('click', () => setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true'));
+    siteNav.addEventListener('click', event => { if (event.target.closest('a')) setMenuOpen(false); });
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') { setMenuOpen(false); menuButton.focus(); }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', event => { if (event.matches) setMenuOpen(false); });
+  </script>
+</body>
+</html>
+
+
+
+
+
+
+
+

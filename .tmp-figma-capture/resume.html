@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Divya Kandala's UX and UI design resume, experience, projects, and skills.">
+  <title>Resume — Divya Kandala</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292326;
+      --muted: #655d61;
+      --paper: #f4ecee;
+      --white: #fffafb;
+      --accent: #4c2545;
+      --accent-light: #743f68;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible { outline: 3px solid #f2b34c; outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 5; padding: .65rem 1rem; color: white; background: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: min(100% - 3rem, 1120px); margin-inline: auto; padding-block: 1.2rem; }
+    .wordmark { color: #33251f; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background-color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .menu-toggle { display: none; }
+    .hero { padding: clamp(3.5rem, 8vw, 6rem) 1.5rem; color: white; text-align: center; background:
+      radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .88) 0%, rgba(18, 39, 74, .78) 17%, transparent 48%),
+      radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .9) 0%, transparent 50%),
+            radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .9) 0%, transparent 50%),
+linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
+    .hero-inner { width: min(100%, 920px); margin-inline: auto; }
+    h1, h2, h3, p { overflow-wrap: anywhere; }
+    .hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(2.8rem, 7vw, 5.3rem); font-style: italic; line-height: 1.08; }
+    .hero-subtitle { margin: .6rem 0 1.2rem; font-size: .84rem; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .contact-line { display: flex; flex-wrap: wrap; justify-content: center; gap: .3rem .8rem; margin: 0; font-size: .93rem; font-weight: 700; }
+    .contact-line a { text-underline-offset: 3px; }
+    .summary { max-width: 760px; margin: 1.3rem auto 0; font-size: 1.05rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 1.7rem; }
+    .button { display: inline-block; padding: .75rem 1.1rem; border: 1px solid currentColor; border-radius: 2px; color: inherit; font-size: .74rem; font-weight: 800; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .button:hover { color: var(--accent); background: white; }
+    .resume-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; width: min(100% - 2rem, 1000px); margin: 1.25rem auto 0; }
+    .resume-nav a { padding: .55rem .85rem; border: 1px solid #b8aab1; border-radius: 2px; color: var(--accent); background: var(--white); font-size: .72rem; font-weight: 800; letter-spacing: .06em; text-decoration: none; text-transform: uppercase; }
+    .resume-nav a:hover, .resume-nav a:focus-visible { color: #fff; background: var(--accent); }
+    .resume-main { width: min(100% - 2rem, 1000px); margin: 2rem auto 4rem; }
+    .resume-filters { width: min(100% - 2rem, 1000px); margin: 1.5rem auto 0; padding: 1.2rem clamp(1rem, 3vw, 1.6rem); background: var(--white); box-shadow: 0 12px 35px rgba(55, 33, 43, .06); }
+    .filter-topline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; }
+    .filter-title { margin: 0; font-family: var(--serif); font-size: 1.35rem; }
+    .filter-count { margin: 0; color: var(--muted); font-size: .88rem; }
+    .filter-label { display: block; margin-top: .8rem; font-size: .85rem; font-weight: 700; }
+    .filter-search { width: 100%; margin-top: .8rem; padding: .75rem .85rem; border: 1px solid #b8aab1; border-radius: 2px; color: var(--ink); background: #fff; font: inherit; }
+    .filter-search:focus-visible, .filter-button:focus-visible { outline: 3px solid #f2b34c; outline-offset: 3px; }
+    .filter-buttons { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .85rem; }
+    .filter-button { padding: .5rem .8rem; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); background: transparent; font: 700 .72rem var(--sans); letter-spacing: .07em; text-transform: uppercase; cursor: pointer; }
+    .filter-button:hover, .filter-button[aria-pressed="true"] { color: #fff; background: var(--accent); }
+    [hidden] { display: none !important; }
+    .resume-section { margin-top: 1.25rem; padding: clamp(1.2rem, 3vw, 2rem); background: var(--white); box-shadow: 0 12px 35px rgba(55, 33, 43, .06); }
+    .resume-section h2 { margin: 0 0 1rem; padding-bottom: .65rem; border-bottom: 1px solid #b8aab1; font-family: var(--serif); font-size: clamp(1.7rem, 4vw, 2.25rem); line-height: 1.15; }
+    .resume-section h3 { margin: 0; font-size: 1.1rem; line-height: 1.35; }
+    .resume-section p { margin: .35rem 0; }
+    .muted { color: var(--muted); }
+    .education-title, .entry-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .2rem 1rem; }
+    .education-title strong, .entry-date { font-weight: 800; }
+    .entry { padding-block: 1rem; border-bottom: 1px solid #e5dce0; }
+    .entry:first-of-type { padding-top: 0; }
+    .entry:last-child { padding-bottom: 0; border-bottom: 0; }
+    .organization { color: var(--muted); font-style: italic; }
+    .resume-section ul { margin: .55rem 0 0; padding-left: 1.25rem; }
+    .resume-section li { margin: .32rem 0; padding-left: .15rem; }
+    .detail-row { margin-top: .8rem !important; }
+    .skills-list { display: grid; gap: .65rem; }
+    .skills-list p { margin: 0; }
+    .skill-label { color: var(--accent); font-weight: 800; }
+    .leadership-list { display: grid; grid-template-columns: 1fr; gap: 1rem; }
+    .leadership-card { padding: 1rem; background: #f8e2e5; }
+    .leadership-card:nth-child(2) { background: #eee3ed; }
+    .leadership-card:nth-child(3) { background: #e7eceb; }
+    .leadership-card h3 { font-family: var(--serif); }
+    .leadership-card ul { margin-top: .5rem; }
+    .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
+    .site-footer p { width: 100%; margin: 0; text-align: center; }
+    @media (max-width: 720px) {
+      .site-header { display: flex; flex-wrap: wrap; width: 100%; padding: 1rem 1.25rem; }
+      .menu-toggle { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin-left: auto; padding: .55rem; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); background: transparent; cursor: pointer; }
+      .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--accent); color: #fff; background: var(--accent); }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open {
+        display: block;
+        padding: .45rem 1rem .7rem;
+        border: 1px solid rgba(41, 29, 29, .14);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 14px 30px rgba(41, 29, 29, .16);
+      }
+      .nav-links { display: grid; justify-content: stretch; gap: 0; margin-top: .65rem; padding-top: .4rem; border-top: 1px solid #d8cbd1; }
+      .nav-links li { border-bottom: 1px solid #e5dce0; }
+      .nav-links a { display: block; padding: .75rem .1rem; }
+      .nav-links a { font-size: .68rem; }
+      .hero { padding-inline: 1.15rem; }
+      .resume-nav { width: min(100% - 1.1rem, 1000px); }
+      .contact-line { gap: .4rem .7rem; font-size: .88rem; }
+      .leadership-list { grid-template-columns: 1fr; }
+      .resume-main { width: min(100% - 1.1rem, 1000px); margin-top: .75rem; }
+      .resume-section { padding: 1.15rem; }
+      .entry-heading { display: block; }
+      .entry-date { display: block; margin-top: .15rem; color: var(--accent); }
+    }
+    @media print {
+      :root { --paper: #fff; --white: #fff; --ink: #111; --muted: #333; }
+      body { background: #fff; font-size: 10pt; }
+      .site-header, .hero-actions, .site-footer, .skip-link, .resume-filters, .resume-nav { display: none; }
+      .hero { padding: 1rem 0; color: #111; background: #fff; }
+      .hero h1 { font-size: 26pt; }
+      .hero-subtitle { margin: .25rem 0; }
+      .summary { margin-top: .4rem; }
+      .resume-main { display: block; width: 100%; margin: .5rem auto; }
+      .resume-section { margin-top: .5rem; padding: .7rem; box-shadow: none; break-inside: avoid; }
+      a { text-decoration: none; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+      /* Shared site header and navigation */
+    .site-header {
+      position: relative;
+      inset: auto;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      width: 100%;
+      min-height: 7.8rem;
+      margin: 0;
+      padding: 1.4rem clamp(1.25rem, 3vw, 2.25rem);
+      background: linear-gradient(110deg, #c56d22 0%, #b44a53 55%, #793b74 100%);
+    }
+    .wordmark {
+      flex-shrink: 0;
+      color: #291d1d;
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5rem clamp(1rem, 2.2vw, 2.4rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: .35rem .1rem;
+      color: #241c20;
+      background: transparent;
+      font-size: .84rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: .4rem;
+    }
+    .menu-toggle { display: none; }
+    @media (max-width: 760px) {
+      .site-header { min-height: 0; gap: 1rem; padding: 1rem 1.25rem; }
+      .menu-toggle {
+        display: inline-flex;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        margin-left: auto;
+        padding: .55rem;
+        border: 1px solid #291d1d;
+        border-radius: 3px;
+        color: #291d1d;
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-toggle:hover, .menu-toggle:focus-visible { color: #fff; background: #342632; }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open { display: block; }
+      .nav-links {
+        display: grid;
+        justify-content: stretch;
+        gap: 0;
+        margin: 0;
+        padding: .6rem 0 0;
+        border-top: 1px solid rgba(41, 29, 29, .45);
+      }
+      .nav-links li { border: 0; }
+      .nav-links a { display: block; padding: .7rem 0; font-size: .72rem; }
+    }
+    /* The shared hero artwork continues behind the transparent site header. */
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      background: transparent;
+    }
+    .hero {
+      padding-top: 9rem;
+      background:
+        radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .88) 0%, rgba(18, 39, 74, .78) 17%, transparent 45%),
+        radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .9) 0%, transparent 48%),
+                radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .9) 0%, transparent 48%),
+linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
+    }
+    @media (max-width: 760px) {
+      .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
+      .hero { padding-top: 8rem; }
+    }
+    @media print {
+      .hero { padding: 1rem 0; color: #111; background: #fff; }
+    }
+
+    .wordmark {
+      transition: color .2s ease, transform .2s ease, text-shadow .2s ease;
+    }
+    .wordmark:hover,
+    .wordmark:focus-visible {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: .3rem;
+      text-shadow: 0 2px 10px rgba(41, 29, 29, .55);
+      transform: translateY(-2px);
+    }
+    /* Theme navigation colors */
+    .wordmark { color: #fff; }
+    .wordmark:hover,
+    .wordmark:focus-visible {
+      color: #171313;
+      background: transparent;
+      text-shadow: none;
+      transform: none;
+      text-decoration: none;
+    }
+    .nav-links a { color: #fff; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #171313;
+      background: transparent;
+      border-radius: 0;
+      text-decoration: none;
+      text-shadow: none;
+    }
+    @media (max-width: 760px) {
+      .nav-links a { color: var(--ink); }
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links [aria-current="page"] {
+        color: #171313;
+        background: transparent;
+      }
+    }
+    </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to resume</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Divya Kandala</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="project-work.html">My Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html" aria-current="page">Resume</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="resume-title">
+      <div class="hero-inner">
+        <h1 id="resume-title">My Resume</h1>
+        <h2 id="resume-subtitle" class="visually-hidden">Divya Kandala</h2>
+        <p class="hero-subtitle">UX/UI Designer</p>
+        <p class="contact-line">
+          <span>Seattle, WA | Boulder, CO</span>
+          <a href="tel:+14253942540">425.394.2540</a>
+          <a href="mailto:dkandala@gmail.com">dkandala@gmail.com</a>
+          <a href="index.html">Portfolio</a>
+          <a href="https://www.linkedin.com/in/divya-kandala-714947168" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        </p>
+        <p class="summary">UX/UI Designer focused on creating clear, useful, and accessible digital experiences.<br>Combines user research and data analysis with UX design to uncover user needs, identify opportunities for improvement, and develop intuitive design solutions.</p>
+        <div class="hero-actions">
+          <a class="button" href="assets/Kandala_Divya_Resume_2026.pdf" download>Download PDF</a>
+          <a class="button" href="#experience">View experience</a>
+        </div>
+      </div>
+    </section>
+
+  <nav class="resume-nav" aria-label="Resume sections">
+    <a href="#education">Education</a>
+    <a href="#skills">Professional abilities</a>
+    <a href="#experience">Work experience</a>
+    <a href="#projects">Project work</a>
+    <a href="#leadership">Leadership</a>
+  </nav>
+
+  <section class="resume-filters" aria-labelledby="filter-title">
+    <div class="filter-topline">
+      <h2 class="filter-title" id="filter-title">Explore my resume</h2>
+      <p class="filter-count" id="filter-count" role="status" aria-live="polite">Showing all resume details</p>
+    </div>
+    <label class="filter-label" for="resume-search">Search resume details</label>
+    <input class="filter-search" id="resume-search" type="search" placeholder="Search a skill, role, tool, or keyword…" autocomplete="off">
+    <div class="filter-buttons" role="group" aria-label="Filter resume by professional category">
+      <button class="filter-button" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="filter-button" type="button" data-filter="ux-research" aria-pressed="false">UX Design &amp; Research</button>
+      <button class="filter-button" type="button" data-filter="product-project" aria-pressed="false">Product/Project Management</button>
+      <button class="filter-button" type="button" data-filter="data-analysis" aria-pressed="false">Data Analysis &amp; Research</button>
+      <button class="filter-button" type="button" data-filter="creative-media" aria-pressed="false">Creative Media</button>
+    </div>
+  </section>
+
+    <div class="resume-main">
+      <section class="resume-section" id="education" data-category="education" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
+        <div class="education-title" data-filter-item data-topics="ux-research product-project">
+          <h3>University of Colorado Boulder</h3>
+          <strong>Graduation: May 2027</strong>
+        </div>
+        <p class="organization" data-filter-item data-topics="ux-research data-analysis creative-media">Bachelor of Science, Information Science | Minor, Creative Technology and Design | Certificate, User Experience | GPA: 3.68</p>
+        <p data-filter-item data-topics="product-project"><strong>Achievement:</strong> CMDI Dean’s Scholar Recipient, 2023 and 2025</p>
+        <p data-filter-item data-topics="ux-research product-project data-analysis creative-media"><strong>Relevant coursework:</strong> Designing Interactions, Information Ecosystems, Music as Information, User Experience Design 1 and 2, Community-Based Design, Communicative Information Visualization, Design Foundations, Tiny Games, Statistics, and Quantitative Reasoning.</p>
+      </section>
+
+      <section class="resume-section" id="skills" data-category="skills" aria-labelledby="abilities-title">
+        <h2 id="abilities-title">Professional Abilities</h2>
+        <div class="skills-list">
+          <p data-filter-item data-topics="ux-research product-project data-analysis"><span class="skill-label">Methods:</span> UX design, wireframing and prototyping, usability testing, user flows, graphic design, user research methods, information architecture, data visualization, information visualization, product development, sentiment analysis, trend analysis, project management, and data modeling.</p>
+          <p data-filter-item data-topics="ux-research product-project data-analysis creative-media"><span class="skill-label">Tools:</span> Adobe Creative Suite (Illustrator, Photoshop, InDesign), Microsoft Office Suite, Canva, Figma, FigJam, Miro, Tableau, Azure DevOps, Slack, Trello, Microsoft Teams, ChatGPT Codex, Claude Code, and GitHub.</p>
+          <p data-filter-item data-topics="ux-research data-analysis"><span class="skill-label">Tools and languages:</span> Python and its libraries (NumPy, Matplotlib, NLTK, Beautiful Soup, Seaborn), HTML, CSS, JavaScript, and SQL.</p>
+        </div>
+      </section>
+
+      <section class="resume-section" id="experience" data-category="experience" aria-labelledby="experience-title">
+        <h2 id="experience-title">Work Experience</h2>
+        <article class="entry" data-filter-item data-topics="ux-research product-project">
+          <div class="entry-heading">
+            <h3>CMDI Academic Peer Advisor</h3>
+            <span class="entry-date">Mar 2025 – Present</span>
+          </div>
+          <p class="organization">University of Colorado Boulder, College of Communication, Media, Design and Information | Boulder, CO</p>
+          <ul>
+            <li>Advised undergraduate students on 8+ areas of academic planning, including course selection, majors, minors, certificates, intra-university transfers, and study-abroad opportunities.</li>
+            <li>Analyzed individual student goals and academic requirements to develop personalized academic plans and actionable recommendations.</li>
+            <li>Collaborated with CMDI advising staff to ensure accurate and consistent communication of university policies and academic information.</li>
+            <li>Communicated complex academic information through individualized advising and problem-solving, supporting informed decision-making and student success.</li>
+          </ul>
+        </article>
+        <article class="entry" data-filter-item data-topics="ux-research product-project data-analysis">
+          <div class="entry-heading">
+            <h3>Information Specialist Intern</h3>
+            <span class="entry-date">May 2024 – Present</span>
+          </div>
+          <p class="organization">Cascade Kidney Specialists | Bellevue, WA</p>
+          <ul>
+            <li>Analyzed physician workflows and optimized system templates to align with practice requirements, supporting system-level process improvements across clinical workflows.</li>
+            <li>Designed and delivered comprehensive user guides and training sessions to support staff onboarding and technology adoption across clinical users.</li>
+            <li>Supported the migration of approximately 400 GB of patient and case history, using prompt engineering and ChatGPT Codex to develop and refine migration workflows, assist with data organization and reconciliation, and troubleshoot discrepancies while validating data integrity.</li>
+            <li>Took initiative in testing and validating system functionality, proactively identifying and resolving issues to minimize disruptions, improve system reliability, and enhance the end-user experience.</li>
+          </ul>
+        </article>
+        <article class="entry" data-filter-item data-topics="ux-research product-project">
+          <div class="entry-heading">
+            <h3>User Experience Design Engineer Intern</h3>
+            <span class="entry-date">Jul 2025 – Sep 2025</span>
+          </div>
+          <p class="organization">CareDocs.AI | Redmond, WA</p>
+          <ul>
+            <li>Designed and iterated user-centered solutions in Figma, translating user testing feedback into high-fidelity mockups and refined interface designs that addressed user needs and improved the overall product experience.</li>
+            <li>Partnered with product managers and engineers to translate user needs and product requirements into implementation-ready design specifications and feasible interaction solutions.</li>
+            <li>Drove the transition from UX concepts to implementation-ready designs, establishing clear specifications and requirements while guiding product and engineering teams toward feasible, user-centered solutions.</li>
+            <li>Collaborated cross-functionally across product, engineering, and company leadership to communicate design rationale, incorporate feedback, and align product priorities with user needs.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="resume-section" id="projects" data-category="projects" aria-labelledby="projects-title">
+        <h2 id="projects-title">Project Work</h2>
+        <article class="entry" data-filter-item data-topics="ux-research product-project data-analysis">
+          <div class="entry-heading">
+            <h3>RoamReady</h3>
+            <span class="entry-date">Aug 2026 – Present</span>
+          </div>
+          <ul>
+            <li>Co-designed and developed a centralized international travel planning website with a team of 6, grounding design decisions in a 105-person survey, usability testing, and affinity mapping to deliver personalized pre-trip checklists, plain-language entry requirements, and arrival guidance.</li>
+            <li>Leveraged ChatGPT Codex to develop and refine backend data structures in Supabase, structuring travel facts with source links and verification dates, and supporting Python scrapers and a human-reviewed approval queue for official travel guidance.</li>
+          </ul>
+        </article>
+        <article class="entry" data-filter-item data-topics="data-analysis creative-media ux-research">
+          <div class="entry-heading">
+            <h3>Dive Deeper Into the World of Music</h3>
+            <span class="entry-date">Jan 2026 – May 2026</span>
+          </div>
+          <ul>
+            <li>Analyzed audio properties of the Top 10 Spotify hits from 2024 using Python, exploring relationships between popularity, energy, tempo, and danceability and translating complex findings into accessible visual narratives.</li>
+            <li>Applied UX and information-visualization principles to design a hand-illustrated data zine in Adobe Illustrator, combining quantitative analysis with visual storytelling to make music data engaging and understandable.</li>
+          </ul>
+        </article>
+      </section>
+
+      <section class="resume-section" id="leadership" data-category="leadership" aria-labelledby="leadership-title">
+        <h2 id="leadership-title">Leadership Experience</h2>
+        <div class="leadership-list">
+          <article class="leadership-card" data-filter-item data-topics="product-project">
+            <h3>Phi Sigma Rho Sorority (Alpha Mu Chapter)</h3>
+            <p class="muted">Apr 2024 – Present</p>
+            <ul>
+              <li>Chapter Vice President</li>
+              <li>Vice President of Internal Affairs</li>
+              <li>Director of Diversity, Equity, and Inclusion</li>
+            </ul>
+          </article>
+          <article class="leadership-card" data-filter-item data-topics="product-project creative-media">
+            <h3>Telugu Student Association</h3>
+            <p class="muted">Aug 2024 – Present</p>
+            <ul>
+              <li>President</li>
+              <li>Marketing Chair</li>
+            </ul>
+          </article>
+          <article class="leadership-card" data-filter-item data-topics="product-project creative-media">
+            <h3>Boulder Bhole Bhangra Dance Team</h3>
+            <p class="muted">Aug 2024 – Present</p>
+            <ul>
+              <li>Choreography Captain</li>
+            </ul>
+          </article>
+        </div>
+      </section>
+    </div>
+  </main>
+
+   <footer class="site-footer section contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-inner">
+      <h2 class="section-heading" id="contact-title">Chat With Me!</h2>
+      <p class="section-lede" style="text-align:center">Have an idea to share, a project in mind, or just want to connect? My inbox is open.</p>
+    </div>
+      <div class="contact-links">
+        <a href="mailto:dkandala@gmail.com">Email Divya</a>
+        <a href="https://www.linkedin.com/in/divya-kandala-714947168" target="_blank" rel="noreferrer">LinkedIn</a>
+        <a href="contact.html">Contact page</a>
+      </div>
+      <p>Seattle × Boulder</p>
+      <p>© <span id="year">2026</span> Divya Kandala</p>
+    </div>
+  </footer>
+  <script>
+    const resumeSearch = document.querySelector('#resume-search');
+    const categoryButtons = [...document.querySelectorAll('.filter-button')];
+    const resumeSections = [...document.querySelectorAll('.resume-section')];
+    const filterCount = document.querySelector('#filter-count');
+    let activeCategory = 'all';
+
+    function filterResume() {
+      const query = resumeSearch.value.trim().toLocaleLowerCase();
+      let visibleItems = 0;
+
+      resumeSections.forEach((section) => {
+        const items = [...section.querySelectorAll('[data-filter-item]')];
+        let sectionHasMatch = false;
+
+        items.forEach((item) => {
+          const isEducation = section.id === 'education';
+          const categoryMatches = isEducation || activeCategory === 'all' || item.dataset.topics.split(/\s+/).includes(activeCategory);
+          const itemMatches = isEducation || !query || item.textContent.toLocaleLowerCase().includes(query);
+          item.hidden = !categoryMatches || !itemMatches;
+          if (!item.hidden) {
+            sectionHasMatch = true;
+            visibleItems += 1;
+          }
+        });
+
+        section.hidden = !sectionHasMatch;
+      });
+
+      if (activeCategory === 'all' && !query) {
+        filterCount.textContent = 'Showing all resume details';
+      } else {
+        const countText = visibleItems === 1 ? '1 matching resume detail' : `${visibleItems} matching resume details`;
+        const activeButton = categoryButtons.find((button) => button.dataset.filter === activeCategory);
+        const categoryText = activeButton ? ` in ${activeButton.textContent}` : '';
+        filterCount.textContent = visibleItems ? `${countText}${categoryText}` : 'No matching resume details';
+      }
+    }
+
+    categoryButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        activeCategory = button.dataset.filter;
+        categoryButtons.forEach((item) => item.setAttribute('aria-pressed', String(item === button)));
+        filterResume();
+      });
+    });
+    resumeSearch.addEventListener('input', filterResume);
+
+    document.querySelector('.resume-nav').addEventListener('click', () => {
+      activeCategory = 'all';
+      resumeSearch.value = '';
+      categoryButtons.forEach((button) => button.setAttribute('aria-pressed', String(button.dataset.filter === 'all')));
+      filterResume();
+    });
+
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#primary-navigation');
+
+    function setMenuOpen(isOpen) {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      siteNav.classList.toggle('is-open', isOpen);
+    }
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+    window.matchMedia('(min-width: 721px)').addEventListener('change', (event) => {
+      if (event.matches) setMenuOpen(false);
+    });
+  </script>
+</body>
+</html>
+
+

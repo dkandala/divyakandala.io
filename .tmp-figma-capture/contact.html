@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <script src="https://mcp.figma.com/mcp/html-to-design/capture.js" async></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Contact Divya Kandala about UX design, accessible digital experiences, and creative collaborations.">
+  <title>Contact — Divya Kandala</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #292326;
+      --muted: #655d61;
+      --paper: #f4ecee;
+      --white: #fffafb;
+      --accent: #4c2545;
+      --accent-light: #743f68;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "Trebuchet MS", Arial, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); line-height: 1.6; }
+    a { color: inherit; }
+    a:focus-visible, button:focus-visible { outline: 3px solid #f2b34c; outline-offset: 4px; }
+    .skip-link { position: absolute; top: -4rem; left: 1rem; z-index: 5; padding: .65rem 1rem; color: #fff; background: var(--ink); }
+    .skip-link:focus { top: 1rem; }
+    .site-header { position: absolute; inset: 0 0 auto; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: 2rem; width: min(100% - 3rem, 1180px); margin-inline: auto; padding-block: 1.2rem; }
+    .wordmark { color: #33251f; font-family: var(--serif); font-size: 1.1rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; text-transform: uppercase; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .45rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+    .nav-links a { font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-decoration: none; text-transform: uppercase; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background-color: var(--accent);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+    .menu-toggle { display: none; }
+    .hero { padding-top: 4rem; }
+    .hero { display: grid; min-height: min(560px, 78svh); place-items: center; padding: 8rem 1.5rem 4rem; color: #fff; text-align: center; background:
+      radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .9) 0%, rgba(18, 39, 74, .82) 19%, transparent 49%),
+      radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .86) 0%, transparent 51%),
+            radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .86) 0%, transparent 51%),
+linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
+    .hero-inner { width: min(100%, 780px); }
+    .hero h1 { margin: 0; font-family: var(--serif); font-size: clamp(3rem, 9vw, 5.5rem); font-style: italic; line-height: 1.08; }
+    .hero-kicker { margin: 1rem 0 0; font-size: clamp(.78rem, 2vw, .95rem); font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .hero-copy { max-width: 640px; margin: 1.4rem auto 0; font-size: clamp(1rem, 2.4vw, 1.15rem); }
+    .contact-section { width: min(100% - 2rem, 1000px); margin: -2rem auto 4rem; position: relative; }
+    .contact-panel { padding: clamp(1.4rem, 4vw, 3rem); background: var(--white); box-shadow: 0 12px 35px rgba(55, 33, 43, .1); }
+    .section-title { margin: 0; font-family: var(--serif); font-size: clamp(2rem, 5vw, 3rem); line-height: 1.15; text-align: center; }
+    .section-copy { max-width: 650px; margin: .9rem auto 0; color: var(--muted); text-align: center; }
+    .contact-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: 2rem; }
+    .contact-card { display: flex; min-height: 190px; flex-direction: column; align-items: flex-start; padding: 1.4rem; background: #f4ecee; }
+    .contact-card:nth-child(2) { background: #f8e2e5; }
+    .contact-card:nth-child(3) { background: #e9e0ea; }
+    .contact-card h3 { margin: 0; font-family: var(--serif); font-size: 1.35rem; }
+    .contact-card p { margin: .55rem 0 1.2rem; color: var(--muted); }
+    .contact-link { margin-top: auto; color: var(--accent); font-size: .76rem; font-weight: 800; letter-spacing: .1em; text-underline-offset: 4px; text-transform: uppercase; }
+    .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
+    .button { display: inline-block; min-width: 155px; padding: .8rem 1.1rem; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; transition: color .2s ease, background-color .2s ease, transform .2s ease; }
+    .button:hover { color: #fff; background: var(--accent); transform: translateY(-2px); }
+    .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
+    .site-footer p { width: 100%; margin: 0; text-align: center; }
+    @media (max-width: 760px) {
+      .site-header { position: relative; display: flex; flex-wrap: wrap; width: 100%; padding: 1rem 1.25rem; background: var(--paper); }
+      .menu-toggle { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin-left: auto; padding: .55rem; border: 1px solid var(--accent); border-radius: 3px; color: var(--accent); background: transparent; cursor: pointer; }
+      .menu-toggle:hover, .menu-toggle:focus-visible { border-color: var(--accent); color: #fff; background: var(--accent); }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; transition: transform .2s ease, opacity .2s ease; }
+      .menu-toggle[aria-expanded="true"] span:first-child { transform: translateY(7px) rotate(45deg); }
+      .menu-toggle[aria-expanded="true"] span:nth-child(2) { opacity: 0; }
+      .menu-toggle[aria-expanded="true"] span:last-child { transform: translateY(-7px) rotate(-45deg); }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open {
+        display: block;
+        padding: .45rem 1rem .7rem;
+        border: 1px solid rgba(41, 29, 29, .14);
+        border-radius: 8px;
+        background: var(--white);
+        box-shadow: 0 14px 30px rgba(41, 29, 29, .16);
+      }
+      .nav-links { display: grid; justify-content: stretch; gap: 0; margin-top: .65rem; padding-top: .4rem; border-top: 1px solid #d8cbd1; }
+      .nav-links li { border-bottom: 1px solid #e5dce0; }
+      .nav-links a { display: block; padding: .75rem .1rem; font-size: .68rem; }
+      .hero { min-height: 430px; min-height: 65svh; padding: 4rem 1.25rem 3.5rem; }
+      .contact-section { width: min(100% - 1.1rem, 1000px); margin-top: -1.4rem; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .contact-card { min-height: 155px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
+      /* Shared site header and navigation */
+    .site-header {
+      position: relative;
+      inset: auto;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 2rem;
+      width: 100%;
+      min-height: 7.8rem;
+      margin: 0;
+      padding: 1.4rem clamp(1.25rem, 3vw, 2.25rem);
+      background: linear-gradient(110deg, #c56d22 0%, #b44a53 55%, #793b74 100%);
+    }
+    .wordmark {
+      flex-shrink: 0;
+      color: #291d1d;
+      font-family: var(--serif);
+      font-size: clamp(1.25rem, 2vw, 1.55rem);
+      font-weight: 700;
+      letter-spacing: .04em;
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: .5rem clamp(1rem, 2.2vw, 2.4rem);
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .nav-links a {
+      display: inline-block;
+      padding: .35rem .1rem;
+      color: #241c20;
+      background: transparent;
+      font-size: .84rem;
+      font-weight: 800;
+      letter-spacing: .13em;
+      text-decoration: none;
+      text-transform: uppercase;
+      transition: color .2s ease;
+    }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background: transparent;
+      text-decoration: underline;
+      text-underline-offset: .4rem;
+    }
+    .menu-toggle { display: none; }
+    @media (max-width: 760px) {
+      .site-header { min-height: 0; gap: 1rem; padding: 1rem 1.25rem; }
+      .menu-toggle {
+        display: inline-flex;
+        width: 2.75rem;
+        height: 2.75rem;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        margin-left: auto;
+        padding: .55rem;
+        border: 1px solid #291d1d;
+        border-radius: 3px;
+        color: #291d1d;
+        background: transparent;
+        cursor: pointer;
+      }
+      .menu-toggle:hover, .menu-toggle:focus-visible { color: #fff; background: #342632; }
+      .menu-toggle span { display: block; width: 1.2rem; height: 2px; background: currentColor; }
+      .site-nav { display: none; width: 100%; }
+      .site-nav.is-open { display: block; }
+      .nav-links {
+        display: grid;
+        justify-content: stretch;
+        gap: 0;
+        margin: 0;
+        padding: .6rem 0 0;
+        border-top: 1px solid rgba(41, 29, 29, .45);
+      }
+      .nav-links li { border: 0; }
+      .nav-links a { display: block; padding: .7rem 0; font-size: .72rem; }
+    }
+    .hero { padding-top: 4rem; }
+    /* The shared hero artwork continues behind the transparent site header. */
+    .site-header {
+      position: absolute;
+      inset: 0 0 auto;
+      width: 100%;
+      background: transparent;
+    }
+    .hero {
+      padding-top: 9rem;
+      background:
+        radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .88) 0%, rgba(18, 39, 74, .78) 17%, transparent 45%),
+        radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .9) 0%, transparent 48%),
+                radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .9) 0%, transparent 48%),
+linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
+    }
+    @media (max-width: 760px) {
+      .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
+      .hero { padding-top: 8rem; }
+    }
+    @media print {
+      .hero { padding: 1rem 0; color: #111; background: #fff; }
+    }
+
+    .wordmark {
+      transition: color .2s ease, transform .2s ease, text-shadow .2s ease;
+    }
+    .wordmark:hover,
+    .wordmark:focus-visible {
+      color: #fff;
+      text-decoration: underline;
+      text-underline-offset: .3rem;
+      text-shadow: 0 2px 10px rgba(41, 29, 29, .55);
+      transform: translateY(-2px);
+    }
+    /* Theme navigation colors */
+    .wordmark { color: #fff; }
+    .wordmark:hover,
+    .wordmark:focus-visible {
+      color: #171313;
+      background: transparent;
+      text-shadow: none;
+      transform: none;
+      text-decoration: none;
+    }
+    .nav-links a { color: #fff; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #171313;
+      background: transparent;
+      border-radius: 0;
+      text-decoration: none;
+      text-shadow: none;
+    }
+    @media (max-width: 760px) {
+      .nav-links a { color: var(--ink); }
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links [aria-current="page"] {
+        color: #171313;
+        background: transparent;
+      }
+    }
+    </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <a class="wordmark" href="index.html">Divya Kandala</a>
+    <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+      <span></span><span></span><span></span>
+    </button>
+    <nav class="site-nav" id="primary-navigation" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="project-work.html">My Work</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="resume.html">Resume</a></li>
+        <li><a href="contact.html" aria-current="page">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="contact-title">
+      <div class="hero-inner">
+        <h1 id="contact-title">Chat With Me!</h1>
+        <p class="hero-kicker">Let’s connect</p>
+        <p class="hero-copy">Have a project in mind, a question about my work, or an idea to share?<br>I’d love to hear from you.</p>
+      </div>
+    </section>
+
+    <section class="contact-section" aria-labelledby="ways-to-connect">
+      <div class="contact-panel">
+        <h2 class="section-title" id="ways-to-connect">Get in touch</h2>
+        <p class="section-copy">Email is the best way to reach me. You can also connect with me on LinkedIn.</p>
+        <div class="contact-grid">
+          <article class="contact-card">
+            <h3>Email</h3>
+            <p>For project conversations, questions, and collaborations.</p>
+            <a class="contact-link" href="mailto:dkandala@gmail.com">dkandala@gmail.com</a>
+          </article>
+          <article class="contact-card">
+            <h3>LinkedIn</h3>
+            <p>Connect with me and learn more about my professional experience.</p>
+            <a class="contact-link" href="https://www.linkedin.com/in/divya-kandala-714947168" target="_blank" rel="noopener noreferrer">Visit my profile</a>
+          </article>
+          <article class="contact-card">
+            <h3>Location</h3>
+            <p>I’m based between Seattle and Boulder.</p>
+            <span class="contact-link">Seattle × Boulder</span>
+          </article>
+        </div>
+        <div class="contact-actions">
+          <a class="button" href="mailto:dkandala@gmail.com">Email Divya</a>
+          <a class="button" href="resume.html">View my resume</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>© 2026 Divya Kandala · <a href="index.html">Return to home</a></p>
+  </footer>
+  <script>
+    const menuButton = document.querySelector('.menu-toggle');
+    const siteNav = document.querySelector('#primary-navigation');
+
+    function setMenuOpen(isOpen) {
+      menuButton.setAttribute('aria-expanded', String(isOpen));
+      menuButton.setAttribute('aria-label', isOpen ? 'Close navigation menu' : 'Open navigation menu');
+      siteNav.classList.toggle('is-open', isOpen);
+    }
+
+    menuButton.addEventListener('click', () => {
+      setMenuOpen(menuButton.getAttribute('aria-expanded') !== 'true');
+    });
+    siteNav.addEventListener('click', (event) => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+        setMenuOpen(false);
+        menuButton.focus();
+      }
+    });
+    window.matchMedia('(min-width: 761px)').addEventListener('change', (event) => {
+      if (event.matches) setMenuOpen(false);
+    });
+  </script>
+</body>
+</html>
+
+
