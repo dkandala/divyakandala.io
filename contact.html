@@ -277,7 +277,26 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
       .site-footer { animation: none; background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("assets/portfolio-footer-sky.png"); }
       .site-footer::before { animation: none; }
     }
-  </style>
+          /* Transparent hover state with an outlined text treatment over the hero gradient. */
+    .nav-links a { border-radius: 3px; transition: color .15s ease, background-color .15s ease; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background-color: transparent;
+      text-decoration: underline;
+      text-decoration-thickness: .12em;
+      text-underline-offset: .2em;
+      -webkit-text-stroke: .35px #342632;
+      text-shadow: 0 1px 2px #342632, 1px 0 2px #342632, -1px 0 2px #342632, 0 -1px 2px #342632;
+    }
+    .nav-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #4c2545; }
+    @media (max-width: 760px) {
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links [aria-current="page"] { color: #4c2545; background-color: transparent; -webkit-text-stroke: 0; text-shadow: none; }
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>

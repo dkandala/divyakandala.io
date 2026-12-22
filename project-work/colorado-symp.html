@@ -89,7 +89,26 @@
       .pdf-frame { height: 72vh; min-height: 480px; }
     }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
-  </style>
+          /* Transparent hover state with an outlined text treatment over the hero gradient. */
+    .nav-links a { border-radius: 3px; transition: color .15s ease, background-color .15s ease; }
+    .nav-links a:hover,
+    .nav-links a:focus-visible,
+    .nav-links [aria-current="page"] {
+      color: #fff;
+      background-color: transparent;
+      text-decoration: underline;
+      text-decoration-thickness: .12em;
+      text-underline-offset: .2em;
+      -webkit-text-stroke: .35px #342632;
+      text-shadow: 0 1px 2px #342632, 1px 0 2px #342632, -1px 0 2px #342632, 0 -1px 2px #342632;
+    }
+    .nav-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #4c2545; }
+    @media (max-width: 760px) {
+      .nav-links a:hover,
+      .nav-links a:focus-visible,
+      .nav-links [aria-current="page"] { color: #4c2545; background-color: transparent; -webkit-text-stroke: 0; text-shadow: none; }
+    }
+</style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
