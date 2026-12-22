@@ -354,12 +354,22 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
       background: transparent;
     }
     .hero {
+      min-height: min(560px, 78svh);
       padding-top: 9rem;
       background:
-        radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .88) 0%, rgba(18, 39, 74, .78) 17%, transparent 45%),
-        radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .9) 0%, transparent 48%),
-                radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .9) 0%, transparent 48%),
-linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
+        radial-gradient(ellipse 72% 62% at 0% 100%, rgba(148, 23, 88, .72) 0%, transparent 72%),
+        radial-gradient(ellipse 62% 58% at 100% 100%, rgba(23, 60, 67, .82) 0%, transparent 74%),
+        linear-gradient(135deg, #c56d22 0%, #b44a53 38%, #793b74 72%, #173c43 100%);
+    }
+    .hero h1 {
+      font-size: clamp(3rem, 9vw, 5.5rem);
+      line-height: 1.08;
+    }
+    .hero-intro {
+      margin-top: 1.4rem;
+      font-size: clamp(1rem, 2.4vw, 1.15rem);
+      font-weight: 400;
+      letter-spacing: 0;
     }
     @media (max-width: 760px) {
       .site-header { position: absolute; inset: 0 0 auto; background: transparent; }
@@ -409,45 +419,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
         background: transparent;
       }
     }
-        .hero {
-      position: relative;
-      isolation: isolate;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute;
-      z-index: 0;
-      inset: -18%;
-      pointer-events: none;
-      background-image:
-        radial-gradient(ellipse 42% 48% at 50% 45%, rgba(197, 109, 34, .9) 0%, transparent 76%),
-        radial-gradient(ellipse 48% 58% at 18% 78%, rgba(121, 59, 116, .92) 0%, transparent 74%),
-        radial-gradient(ellipse 44% 54% at 86% 20%, rgba(23, 60, 67, .96) 0%, transparent 74%),
-        linear-gradient(135deg, #c56d22, #b44a53 38%, #793b74 70%, #173c43);
-      background-size: 112% 112%, 120% 120%, 118% 118%, 100% 100%;
-      background-position: 50% 45%, 18% 78%, 86% 20%, center;
-      transform: scale(1.04);
-
-      filter: blur(18px) saturate(1.08);
-      animation: gradient-bloom 12s cubic-bezier(.45, 0, .55, 1) infinite;
-    }
     .hero-content { position: relative; z-index: 1; }
-    @keyframes gradient-bloom {
-      0%, 100% {
-        background-size: 112% 112%, 120% 120%, 118% 118%, 100% 100%;
-        background-position: 50% 45%, 18% 78%, 86% 20%, center;
-        transform: scale(1.04);
-      }
-      44%, 56% {
-        background-size: 150% 148%, 146% 152%, 152% 146%, 100% 100%;
-        background-position: 52% 50%, 48% 54%, 56% 46%, center;
-        transform: scale(1.12);
-      }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      .hero::before { animation: none; }
-    }
     @media print {
       .hero::before { display: none; }
     }
