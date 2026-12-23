@@ -52,16 +52,10 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
     .button:hover { color: #fff; background: var(--accent); transform: translateY(-2px); }
     .collage-section:nth-of-type(even) { background: #f8e2e5; }
     .collage-intro { max-width: 680px; margin: 1rem auto 0; color: var(--muted); text-align: center; }
-    .photo-collage { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: 150px; gap: .9rem; margin-top: 2rem; }
-    .photo-slot { display: grid; place-items: center; min-height: 150px; padding: 1rem; color: #fff; background: linear-gradient(145deg, #b44a53, #793b74 55%, #173c43); text-align: center; }
+    .photo-collage { columns: 3; column-gap: 1rem; margin-top: 2rem; }
+    .photo-slot { display: block; width: 100%; height: auto; margin: 0 0 1rem; padding: 6px; break-inside: avoid; border: 0; border-radius: 12px; color: #fff; background: var(--white); box-shadow: 0 8px 24px rgba(41, 29, 29, .14); text-align: center; transition: transform .2s ease, box-shadow .2s ease; }
     a.photo-slot { text-decoration: none; }
-    .photo-collage img.photo-slot { width: 100%; height: 100%; padding: 0; object-fit: cover; }
-    .photo-slot:nth-child(4n + 2) { background: linear-gradient(145deg, #c56d22, #b44a53 60%, #793b74); }
-    .photo-slot:nth-child(4n + 3) { background: linear-gradient(145deg, #173c43, #4c2545 60%, #b44a53); }
-    .photo-slot:nth-child(4n + 4) { background: linear-gradient(145deg, #793b74, #c56d22); }
-    .photo-slot span { padding: .5rem .7rem; border: 1px solid rgba(255,255,255,.75); font-size: .75rem; font-weight: 800; letter-spacing: .11em; text-transform: uppercase; }
-    .photo-slot:nth-child(5n + 1) { grid-row: span 2; }
-    .photo-slot:nth-child(5n + 3) { grid-column: span 2; }
+    .photo-slot:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(41, 29, 29, .2); }
     .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
     .site-footer p { width: 100%; margin: 0; text-align: center; }
     @media (max-width: 760px) {
@@ -84,9 +78,10 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
       .hero { min-height: 360px; padding: 8rem 1.25rem 3rem; }
       .story-layout { grid-template-columns: minmax(0, 1fr); gap: 1.75rem; }
       .headshot { width: min(100%, 300px); margin-inline: auto; }
-      .photo-collage { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-auto-rows: 125px; gap: .65rem; }
-      .photo-slot { min-height: 125px; }
+      .photo-collage { columns: 2; column-gap: .75rem; }
+      .photo-slot { margin-bottom: .75rem; padding: 5px; border-radius: 10px; }
     }
+    @media (max-width: 480px) { .photo-collage { columns: 1; } }
     @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition-duration: .01ms !important; } }
   
     .wordmark {
@@ -219,17 +214,18 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
         <div class="story-actions"><a class="button" href="index.html#work">View my work</a><a class="button" href="contact.html">Get in touch</a></div>
       </div>
     </section>
-    <!-- Replace a photo-slot block with a linked image: <a class="photo-slot" href="https://photo-page-url"><img class="photo-slot" src="https://image-file-url" alt="A short description of the photo"></a> -->
-
     <section class="section collage-section" aria-labelledby="life-collage-title">
       <div class="section-inner">
         <h2 class="section-heading" id="life-collage-title">Life Beyond the Screen</h2>
         <p class="collage-intro">Moments with the people, places, and communities that make life meaningful.</p>
-        <div class="photo-collage" aria-label="Life beyond the screen photo collage placeholders">
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: dance and performance"><span>Dance &amp; performance</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: community"><span>Community</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: adventures"><span>Adventures</span></div>
-          <div class="photo-slot" role="img" aria-label="Photo placeholder: everyday joys"><span>Everyday joys</span></div>
+        <div class="photo-collage" aria-label="Photos of Divya's life beyond the screen">
+          <img class="photo-slot photo-slot--india" src="assets/about-taj-mahal.jpg" alt="Divya visiting the Taj Mahal in India">
+          <img class="photo-slot" src="assets/about-friends.jpg" alt="Divya celebrating outdoors with friends">
+          <img class="photo-slot" src="assets/about-skiing.jpeg" alt="Divya standing on a snowy ski slope">
+          <img class="photo-slot photo-slot--portrait" src="assets/about-boulder.jpeg" alt="The Flatirons above Boulder at dusk">
+          <img class="photo-slot" src="assets/about-info-event.jpeg" alt="Divya at an information visualization event">
+          <img class="photo-slot photo-slot--portrait photo-slot--rainier" src="assets/about-mount-rainier.jpeg" alt="Mount Rainier above an alpine trail">
+          <img class="photo-slot photo-slot--portrait" src="assets/about-pepper.jpeg" alt="Divya with Pepper on a tree-lined autumn road">
         </div>
       </div>
     </section>
