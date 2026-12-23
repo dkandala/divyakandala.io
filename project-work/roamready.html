@@ -103,26 +103,7 @@
     @keyframes footer-sky-drift-mobile { from { background-position:center,0% 54%; } to { background-position:center,3% 54%; } }
     @media (max-width:440px) { .project-details,.metric-grid,.flow { grid-template-columns:1fr; } }
     @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } *,*::before,*::after { transition-duration:.01ms!important; } .site-footer { animation:none; } .site-footer::before { animation:none; } }
-          /* Transparent hover state with an outlined text treatment over the hero gradient. */
-    .nav-links a { border-radius: 3px; transition: color .15s ease, background-color .15s ease; }
-    .nav-links a:hover,
-    .nav-links a:focus-visible,
-    .nav-links [aria-current="page"] {
-      color: #fff;
-      background-color: transparent;
-      text-decoration: underline;
-      text-decoration-thickness: .12em;
-      text-underline-offset: .2em;
-      -webkit-text-stroke: .35px #342632;
-      text-shadow: 0 1px 2px #342632, 1px 0 2px #342632, -1px 0 2px #342632, 0 -1px 2px #342632;
-    }
-    .nav-links a:focus-visible { outline: 3px solid #fff; outline-offset: 3px; box-shadow: 0 0 0 6px #4c2545; }
-    @media (max-width: 760px) {
-      .nav-links a:hover,
-      .nav-links a:focus-visible,
-      .nav-links [aria-current="page"] { color: #4c2545; background-color: transparent; -webkit-text-stroke: 0; text-shadow: none; }
-    }
-</style>
+  </style>
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
@@ -137,7 +118,7 @@
     <section class="hero" aria-labelledby="project-title">
       <div class="hero-content">
         <p class="hero-kicker">UX &amp; Product Case Study · INFO 4700 Capstone</p>
-        <h1 id="project-title">RoamReady: Simplifying International Travel Preparation</h1>
+        <h1 id="project-title">RoamReady</h1>
         <p class="hero-subtitle">A centralized, research-backed platform that brings scattered entry rules, arrival logistics, and pre-trip checklists into one plain-language dashboard.</p>
         <p class="hero-meta">University of Colorado Boulder · Fall 2026 · 12 weeks · Six-person team</p>
         <div class="actions"><a class="button" href="https://frkr1181-max.github.io/RoamReady.io/index.html" target="_blank" rel="noopener noreferrer">Explore live prototype</a><a class="button" href="#research">Read research highlights</a></div>
