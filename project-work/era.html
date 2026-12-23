@@ -59,7 +59,7 @@
     .pdf-frame { display: block; width: 100%; height: min(82vh, 1000px); min-height: 620px; margin-top: 2rem; border: 0; background: #eee; box-shadow: 0 12px 35px rgba(55, 33, 43, .12); }
     .pdf-fallback { margin: 1rem 0 0; color: var(--muted); text-align: center; }
     .pdf-fallback a { color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
-    .site-footer { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .45rem; min-height: 18rem; padding: 2rem 1.25rem 1.5rem; color: #ddd0da; background-color: #342632; background-image: linear-gradient(180deg, rgba(52, 38, 50, .06) 10%, rgba(52, 38, 50, .88) 100%), url("../assets/portfolio-footer-sky.png"); background-position: center, 50% 54%; background-size: cover, 112% auto; background-repeat: no-repeat; font-size: .8rem; text-align: center; animation: footer-sky-drift 24s ease-in-out infinite alternate; }
+    .site-footer { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: .45rem; min-height: 18rem; padding: 2rem 1.25rem 1.5rem; color: #ddd0da; background-color: #342632; background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("../assets/portfolio-footer-sky.png"); background-position: center, 50% 54%; background-size: cover, 112% auto; background-repeat: no-repeat; font-size: .8rem; text-align: center; animation: footer-sky-drift 24s ease-in-out infinite alternate; }
     .site-footer > * { position: relative; z-index: 1; }
     .site-footer p { width: 100%; margin: 0; }
     .site-footer::before { position: absolute; z-index: 0; inset: 0; content: ""; pointer-events: none; background: radial-gradient(1px 1px at 16% 28%, rgba(255, 238, 182, .9) 50%, transparent 100%), radial-gradient(2px 2px at 72% 19%, rgba(255, 221, 148, .8) 50%, transparent 100%), radial-gradient(1px 1px at 88% 42%, rgba(255, 244, 211, .9) 50%, transparent 100%); animation: footer-starlight 3.2s ease-in-out infinite alternate; }
@@ -67,7 +67,7 @@
     @keyframes footer-starlight { from { opacity: .35; } to { opacity: 1; } }
     @media (max-width: 760px) { .site-footer { min-height: 15rem; background-size: cover, auto 100%; background-position: center, 0% 54%; animation-name: footer-sky-drift-mobile; } }
     @keyframes footer-sky-drift-mobile { from { background-position: center, 0% 54%; } to { background-position: center, 3% 54%; } }
-    @media (prefers-reduced-motion: reduce) { .site-footer { animation: none; background-image: linear-gradient(180deg, rgba(52, 38, 50, .06) 10%, rgba(52, 38, 50, .88) 100%), url("../assets/portfolio-footer-sky.png"); } .site-footer::before { animation: none; } }
+    @media (prefers-reduced-motion: reduce) { .site-footer { animation: none; background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("../assets/portfolio-footer-sky.png"); } .site-footer::before { animation: none; } }
     @media (max-width: 760px) {
       .site-header { min-height: 0; gap: 1rem; padding: 1rem 1.25rem; }
       .menu-toggle { display: inline-flex; width: 2.75rem; height: 2.75rem; flex-direction: column; align-items: center; justify-content: center; gap: 5px; margin-left: auto; padding: .55rem; border: 1px solid #fff; border-radius: 3px; color: #fff; background: transparent; cursor: pointer; }
@@ -149,7 +149,19 @@
       </div>
     </section>
   </main>
-  <footer class="site-footer"><p>© 2026 Divya Kandala · Creative work, research, and design.</p></footer>
+    <footer class="site-footer section contact" id="contact" aria-labelledby="contact-title">
+    <div class="section-inner">
+      <h2 class="section-heading" id="contact-title">Chat With Me!</h2>
+      <p class="section-lede">Have an idea to share, a project in mind, or just want to connect? My inbox is open.</p>
+    </div>
+    <div class="contact-links">
+      <a href="mailto:dkandala@gmail.com">Email Divya</a>
+      <a href="https://www.linkedin.com/in/divya-kandala-714947168" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="../contact.html">Contact page</a>
+    </div>
+    <p>Seattle × Boulder</p>
+    <p>© <span id="year">2026</span> Divya Kandala</p>
+  </footer>
   <script>
     const menuButton = document.querySelector('.menu-toggle');
     const siteNav = document.querySelector('#primary-navigation');
