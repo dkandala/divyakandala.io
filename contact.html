@@ -61,6 +61,11 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
     .contact-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: .8rem; margin-top: 2rem; }
     .button { display: inline-block; min-width: 155px; padding: .8rem 1.1rem; border: 1px solid var(--accent); border-radius: 2px; color: var(--accent); font-size: .75rem; font-weight: 800; letter-spacing: .1em; text-align: center; text-decoration: none; text-transform: uppercase; transition: color .2s ease, background-color .2s ease, transform .2s ease; }
     .button:hover { color: #fff; background: var(--accent); transform: translateY(-2px); }
+    .contact { color: #fff; background: #342632; text-align: center; }
+    .site-footer .section-heading { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; text-align: center; }
+    .site-footer .section-lede { max-width: 700px; margin: 1rem auto 0; color: #eadfe8; text-align: center; }
+    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.3rem; margin-top: 1.8rem; }
+    .contact-links a { font-weight: 700; text-underline-offset: 4px; }
     .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
     .site-footer p { width: 100%; margin: 0; text-align: center; }
     @media (max-width: 760px) {
@@ -241,10 +246,6 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
         background: transparent;
       }
     }
-    .contact-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.3rem; margin-top: 1.8rem; }
-    .contact-links a { font-weight: 700; text-underline-offset: 4px; }
-    .site-footer .section-heading { margin: 0; font-family: var(--serif); font-size: clamp(2.2rem, 5vw, 3.6rem); line-height: 1.1; text-align: center; }
-    .site-footer .section-lede { max-width: 700px; margin: 1rem auto 0; color: #eadfe8; text-align: center; }
     .site-footer {
       position: relative;
       isolation: isolate;
@@ -274,11 +275,11 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
     }
     @keyframes footer-starlight { from { opacity: .35; } to { opacity: 1; } }
     @media (max-width: 760px) {
-      .site-footer { min-height: 15rem; background-size: cover, auto 100%; background-position: center, 0% 54%; animation-name: footer-sky-drift-mobile; }
+    .site-footer { min-height: 15rem; background-size: cover, auto 100%; background-position: center, 0% 54%; animation-name: footer-sky-drift-mobile; }
     }
     @keyframes footer-sky-drift-mobile { from { background-position: center, 0% 54%; } to { background-position: center, 3% 54%; } }
     @media (prefers-reduced-motion: reduce) {
-      .site-footer { animation: none; background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("assets/portfolio-footer-sky.png"); }
+    .site-footer { animation: none; background-image: linear-gradient(180deg, rgba(52, 38, 50, .04) 20%, rgba(52, 38, 50, .88) 100%), url("assets/portfolio-footer-sky.png"); }
       .site-footer::before { animation: none; }
     }
           /* Transparent hover state with an outlined text treatment over the hero gradient. */
@@ -359,7 +360,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
 
     <footer class="site-footer section contact" id="contact" aria-labelledby="contact-title">
     <div class="section-inner">
-      <h2 class="section-heading" id="contact-title">Chat With Me!</h2>
+      <h1 class="section-heading" id="contact-title">Chat With Me!</h1>
       <p class="section-lede">Have an idea to share, a project in mind, or just want to connect? My inbox is open.</p>
     </div>
     <div class="contact-links">
@@ -398,5 +399,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
   </script>
 </body>
 </html>
+
+
 
 

@@ -167,7 +167,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
     }
     .work-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 1.2rem;
       margin-top: 2.5rem;
     }
@@ -457,9 +457,15 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
     .project-card {
       min-height: 350px;
       border-top: 4px solid var(--accent);
+      transition: transform .2s ease, box-shadow .2s ease;
     }
-    .project-card:nth-child(3n + 2) { background: #f8e2e5; }
-    .project-card:nth-child(3n) { background: #e9e0ea; }
+    .project-card:hover,
+    .project-card:focus-within {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 32px rgba(55, 33, 43, .14);
+    }
+    .project-card:nth-child(4n + 2) { background: #f8e2e5; }
+    .project-card:nth-child(4n + 3) { background: #e9e0ea; }
     .project-label {
       margin: 0 0 .5rem !important;
       color: var(--accent);
@@ -490,7 +496,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
       line-height: 1.5;
     }
     .project-card .text-link { margin-top: auto; }
-    @media (max-width: 900px) {
+    @media (max-width: 1000px) {
       .project-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     }
     @media (max-width: 760px) {
@@ -498,6 +504,11 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
       .project-card { min-height: 0; }
       .project-jump { gap: .5rem; }
       .project-jump a { font-size: .66rem; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .project-card { transition: none; }
+      .project-card:hover,
+      .project-card:focus-within { transform: none; }
     }
     .site-footer {
       position: relative;
@@ -592,9 +603,9 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">UX/UI Design &amp; Product Development</p>
             <h3>RoamReady</h3>
-            <p class="project-meta">Fall 2026 · INFO 4700 Capstone · CU Boulder</p>
+            <p class="project-meta">August 2026-Present · INFO 4700 Capstone · CU Boulder</p>
             <p class="project-summary">A research-backed platform that brings international travel preparation, practical destination guidance, and official sources into one place.</p>
-            <p class="project-tools">UX research · Information architecture · Supabase · Python</p>
+            <p class="project-tools">UX research · Information architecture · Supabase · Python · Product design</p>
             <a class="text-link" href="project-work/roamready.html">View project</a>
           </article>
           <article class="work-card project-card">
@@ -603,12 +614,12 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
             <p class="project-meta">April–May 2025 · Design Foundations · CU Boulder</p>
             <p class="project-summary">A team proposal for a campus monument celebrating CU Boulder’s Nobel Prize achievements, paired with a Figma website and a 3D architectural mock-up.</p>
             <p class="project-tools">SketchUp · CAD · Figma · Typography</p>
-            <a class="text-link" href="https://www.figma.com/proto/sPF57fHRaU47BxkrzrvNXs/Monument-Website?content-scaling=fixed&node-id=1-2&page-id=0%3A1&scaling=scale-down&starting-point-node-id=1%3A2&t=2FzYD3p9fOiJczGS-1" target="_blank" rel="noreferrer">View project</a>
+            <a class="text-link" href="project-work/monument.html">View project</a>
           </article>
           <article class="work-card project-card">
             <p class="project-label">UX/UI Design &amp; Research</p>
             <h3>Cheyenne Mountain Zoo Website Redesign</h3>
-            <p class="project-meta">UX/UI design · Website redesign</p>
+            <p class="project-meta"> August-December 2026 · User Experience Design 1 · CU Boulder</p>
             <p class="project-summary">A research-led redesign concept focused on making it easier for visitors to explore the zoo and plan their visit.</p>
             <p class="project-tools">Usability evaluation · Wireframes · Interactive prototype</p>
             <a class="text-link" href="project-work/cmz-zoo.html">View project</a>
@@ -616,18 +627,10 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">UX/UI Design & Research</p>
             <h3>Man’s Best Wingman</h3>
-            <p class="project-meta">Spring 2024 · INFO 1121 Designing Interactions · CU Boulder</p>
+            <p class="project-meta"> January-May 2024 · INFO 1121 Designing Interactions · CU Boulder</p>
             <p class="project-summary">Explored how a dating app for dog lovers could make it easier for people to connect around a shared interest. Research included interviews, observations, and surveys.</p>
             <p class="project-tools">UX research · Interviews · Observations · Surveys</p>
-            <a class="text-link" href="https://www.figma.com/proto/rp15pZ69k94wjifaa9QoRx/Lo-Fi-Prototyping?node-id=103-7&starting-point-node-id=103%3A7&t=oQiK9hyLjDiNN37F-1" target="_blank" rel="noreferrer">View project</a>
-          </article>
-          <article class="work-card project-card">
-            <p class="project-label">Creative Media</p>
-            <h3>Creating a Community Page</h3>
-            <p class="project-meta">Creative media · Web design</p>
-            <p class="project-summary">Designed and built a website for a community that is personally meaningful.</p>
-            <p class="project-tools">Community storytelling · Web design</p>
-            <a class="text-link" href="https://divyakandala.weebly.com/creating-a-community-homepage.html" target="_blank" rel="noreferrer">View project</a>
+            <a class="text-link" href="project-work/wingman.html">View project</a>
           </article>
         </div>
       </div>
@@ -638,12 +641,12 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
         <p class="section-lede">Projects that use data and information research to understand patterns, systems, and behavior.</p>
         <div class="project-grid">
           <article class="work-card project-card">
-            <p class="project-label">Creative Media</p>
+            <p class="project-label">Data Analysis & Research</p>
             <h3>Decoding What Makes a Song Popular</h3>
-            <p class="project-meta">Creative media · Music analysis</p>
+            <p class="project-meta">September-December 2025 · Music as Information · CU Boulder</p>
             <p class="project-summary">An exploration of the elements that make popular songs resonate with listeners.</p>
             <p class="project-tools">Music · Media analysis</p>
-            <a class="text-link" href="https://divyakandala.weebly.com/decoding-what-makes-a-song-popular.html" target="_blank" rel="noreferrer">View project</a>
+            <a class="text-link" href="project-work/decode-song-popular.html">View project</a>
           </article>
           <article class="work-card project-card">
             <p class="project-label">Data Analysis & Research</p>
@@ -664,18 +667,10 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">Data Analysis & Research</p>
             <h3>2020 Election Data and Its Information Ecosystem</h3>
-            <p class="project-meta">Fall 2024 · INFO 2131 Information Ecosystems · CU Boulder</p>
+            <p class="project-meta">September-October 2024 · INFO 2131 Information Ecosystems · CU Boulder</p>
             <p class="project-summary">A team project mapping data journeys and social-world models to examine how information structures shape the path from election data to outcomes.</p>
             <p class="project-tools">Miro · Secondary research · Quantitative methods</p>
             <a class="text-link" href="https://divyakandala.weebly.com/uploads/1/5/1/6/151610164/team_brat__1__1.pdf" target="_blank" rel="noreferrer">View project</a>
-          </article>
-          <article class="work-card project-card">
-            <p class="project-label">Data Analysis & Research</p>
-            <h3>Social Media September</h3>
-            <p class="project-meta">Fall 2023 · INFO 111 · CU Boulder</p>
-            <p class="project-summary">Tracked daily screen time and connected app-use patterns with sleep disruption and academic responsibilities, then translated the findings into an infographic grounded in research.</p>
-            <p class="project-tools">Personal data tracking · Research · Infographic</p>
-            <a class="text-link" href="https://divyakandala.weebly.com/uploads/1/5/1/6/151610164/info_1111_-_phase_2_tracking_project__2__1.pdf" target="_blank" rel="noreferrer">View project</a>
           </article>
         </div>
       </div>
@@ -688,7 +683,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">Creative Media</p>
             <h3>An End of an Era, but the Start of an Age</h3>
-            <p class="project-meta">Creative media · Visual storytelling</p>
+            <p class="project-meta">Fall 2025 · Visual storytelling</p>
             <p class="project-summary">Reframed portraits with lyrical text to emphasize the significance of growing up and entering a new chapter.</p>
             <p class="project-tools">Portraits · Lyrical text · Design</p>
             <a class="text-link" href="project-work/era.html">View project</a>
@@ -696,7 +691,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">Creative Media · Poster Design</p>
             <h3>Symphony in Print</h3>
-            <p class="project-meta">Colorado Symphony · Poster mailer</p>
+            <p class="project-meta">Spring 2026 · Colorado Symphony Poster Design</p>
             <p class="project-summary">Designed an 11 × 14 poster mailer with a fresh visual identity, hand-drawn illustrations, and a clear information hierarchy for the Colorado Symphony’s Classics 2026 season.</p>
             <p class="project-tools">Adobe Illustrator · Adobe InDesign · Moodboarding</p>
             <a class="text-link" href="project-work/colorado-symp.html">View project</a>
@@ -704,7 +699,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
           <article class="work-card project-card">
             <p class="project-label">Creative Media · Game Design</p>
             <h3>Tiny Games</h3>
-            <p class="project-meta">Spring 2026 · ATLS 4060</p>
+            <p class="project-meta">Spring 2026 · Minimalist Game Design</p>
             <p class="project-summary">A collection exploring minimalist play through tight technical constraints: limited pixels, simple logic, and restricted color palettes.</p>
             <p class="project-tools">Game design · Minimalist play · Interactive media</p>
             <a class="text-link" href="project-work/tiny-games.html">View project</a>
@@ -757,3 +752,6 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
     </script>
 </body>
 </html>
+
+
+

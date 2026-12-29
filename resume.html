@@ -90,6 +90,11 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
     .leadership-card:nth-child(3) { background: #e7eceb; }
     .leadership-card h3 { font-family: var(--serif); }
     .leadership-card ul { margin-top: .5rem; }
+    .leadership-position { margin-top: 1rem; padding-left: 1rem; border-left: 2px solid #c9b8c1; }
+    .leadership-position:first-of-type { margin-top: .75rem; }
+    .leadership-position h4 { margin: 0; font-size: 1rem; line-height: 1.35; }
+    .leadership-position .muted { margin: .15rem 0; font-size: .9rem; }
+    .leadership-position ul { margin-top: .4rem; }
     .site-footer { display: flex; flex-direction: column; align-items: center; padding: 1.25rem; color: #ddd0da; background: #342632; font-size: .8rem; text-align: center; }
     .site-footer p { width: 100%; margin: 0; text-align: center; }
     @media (max-width: 720px) {
@@ -485,6 +490,16 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
             <li>Leveraged ChatGPT Codex to develop and refine backend data structures in Supabase, structuring travel facts with source links and verification dates, and supporting Python scrapers and a human-reviewed approval queue for official travel guidance.</li>
           </ul>
         </article>
+        <article class="entry" data-filter-item data-topics="ux-research product-project data-analysis">
+          <div class="entry-heading">
+            <h3>WSI Community Experience</h3>
+            <span class="entry-date">Aug 2026 – Dec 2026</span>
+          </div>
+          <ul>
+            <li>Executed end-to-end UX research (100% survey response across 27 active instructors, 6 interviews, 2 stakeholder meetings) and synthesized insights via FigJam affinity mapping to shift focus from one-off events to sustainable retention.</li>
+            <li>Translated community needs into 3 prioritized proposals—paid refresher sessions, on-deck lesson support, and flexible workload check-ins—and handed off a reusable survey tool for ongoing leadership tracking.</li>
+          </ul>
+        </article>
         <article class="entry" data-filter-item data-topics="data-analysis creative-media ux-research">
           <div class="entry-heading">
             <h3>Dive Deeper Into the World of Music</h3>
@@ -502,27 +517,64 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
         <div class="leadership-list">
           <article class="leadership-card" data-filter-item data-topics="product-project">
             <h3>Phi Sigma Rho Sorority (Alpha Mu Chapter)</h3>
-            <p class="muted">Apr 2024 – Present</p>
-            <ul>
-              <li>Chapter Vice President</li>
-              <li>Vice President of Internal Affairs</li>
-              <li>Director of Diversity, Equity, and Inclusion</li>
-            </ul>
+            <p class="muted">Apr 2024 – Present · Boulder, Colorado</p>
+            <div class="leadership-position">
+              <h4>Chapter Vice President</h4>
+              <p class="muted">Dec 2025 – Dec 2026</p>
+              <ul>
+                <li>Collaborate with the Chapter President to oversee operations for an 80-member sorority.</li>
+                <li>Provide support and guidance to an eight-member Executive Board, helping coordinate chapter initiatives and organizational goals.</li>
+                <li>Organize and facilitate chapter meetings while ensuring effective communication and member engagement.</li>
+                <li>Assist with risk management efforts and help maintain a safe, respectful, and inclusive environment for all members.</li>
+              </ul>
+            </div>
+            <div class="leadership-position">
+              <h4>Vice President of Internal Affairs</h4>
+              <p class="muted">Dec 2024 – Dec 2025 · On-site</p>
+              <ul>
+                <li>Oversaw a team of directors to facilitate internal sisterhood initiatives and strengthen multi-directional relationships between 80+ active members and the alumni networking community.</li>
+                <li>Conducted risk assessments for each event and ensured chapter compliance with university and national safety policies.</li>
+                <li>Directed the end-to-end planning and execution of a 100+ person off-campus Spring Banquet, managing guest relations for alumni and active members while recognizing semester achievements.</li>
+                <li>Orchestrated complex logistics within a three-month timeline by coordinating with external venue coordinators, caterers, and event planners to ensure high-quality event execution.</li>
+              </ul>
+            </div>
+            <div class="leadership-position">
+              <h4>Director of Diversity, Equity, and Inclusion</h4>
+              <p class="muted">Aug 2024 – Dec 2024</p>
+              <ul>
+                <li>Helped ensure DEI standards were met during recruitment, uphold sorority values, and create a safe space for gender minorities and women in STEM.</li>
+              </ul>
+            </div>
           </article>
           <article class="leadership-card" data-filter-item data-topics="product-project creative-media">
             <h3>Telugu Student Association</h3>
             <p class="muted">Aug 2024 – Present</p>
-            <ul>
-              <li>President</li>
-              <li>Marketing Chair</li>
-            </ul>
+            <div class="leadership-position">
+              <h4>President</h4>
+              <p class="muted">Aug 2024 – Present</p>
+              <ul>
+                <li>Led the student association and helped coordinate its activities and engagement with the Telugu student community.</li>
+              </ul>
+            </div>
+            <div class="leadership-position">
+              <h4>Marketing Chair</h4>
+              <p class="muted">Aug 2024 – Present</p>
+              <ul>
+                <li>Created meeting posts and other marketing content to promote the association and keep members informed.</li>
+              </ul>
+            </div>
           </article>
           <article class="leadership-card" data-filter-item data-topics="product-project creative-media">
             <h3>Boulder Bhole Bhangra Dance Team</h3>
             <p class="muted">Aug 2024 – Present</p>
-            <ul>
-              <li>Choreography Captain</li>
-            </ul>
+            <div class="leadership-position">
+              <h4>Choreography Captain</h4>
+              <p class="muted">Aug 2024 – Present</p>
+              <ul>
+                <li>Developed choreography for team routines and helped translate creative concepts into coordinated performances.</li>
+                <li>Guided rehearsals and supported dancers as they learned, refined, and prepared routines as a team.</li>
+              </ul>
+            </div>
           </article>
         </div>
       </section>

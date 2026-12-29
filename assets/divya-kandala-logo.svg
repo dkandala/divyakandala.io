@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-labelledby="title desc">
+  <title id="title">Divya Kandala monogram</title>
+  <desc id="desc">Intertwined cream serif D and K with a golden sparkle.</desc>
+  <g fill="#fffafb" font-family="Georgia, 'Times New Roman', serif" font-weight="700">
+    <text x="19" y="142" font-size="142">D</text>
+    <text x="74" y="177" font-size="138">K</text>
+  </g>
+  <path fill="#f2b34c" d="M166 28c3 20 8 25 28 28-20 3-25 8-28 28-3-20-8-25-28-28 20-3 25-8 28-28Z"/>
+</svg>
