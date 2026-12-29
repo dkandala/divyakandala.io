@@ -21,6 +21,32 @@
     .nav-links a:hover, .nav-links a:focus-visible, .nav-links [aria-current="page"] { text-decoration: underline; text-underline-offset: 4px; }
     .menu-toggle { display: none; }
     .hero { display: grid; min-height: min(520px, 78svh); place-items: center; padding: 9rem 1.5rem 4rem; color: #fff; text-align: center; background: radial-gradient(ellipse 105% 66% at 88% -18%, rgba(9, 23, 47, .88) 0%, rgba(18, 39, 74, .78) 17%, transparent 45%), radial-gradient(ellipse 115% 72% at 12% 118%, rgba(148, 23, 88, .9) 0%, transparent 48%), radial-gradient(ellipse 92% 56% at 50% 125%, rgba(148, 23, 88, .9) 0%, transparent 48%), linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%); }
+    .hero { position: relative; isolation: isolate; overflow: hidden; }
+    .hero::after {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      inset: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(1px 8px at 18% 34%, rgba(255, 237, 180, .85) 45%, transparent 100%),
+        radial-gradient(8px 1px at 18% 34%, rgba(255, 237, 180, .85) 45%, transparent 100%),
+        radial-gradient(1px 7px at 79% 59%, rgba(255, 237, 180, .8) 45%, transparent 100%),
+        radial-gradient(7px 1px at 79% 59%, rgba(255, 237, 180, .8) 45%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 9% 28%, rgba(255, 239, 183, 1) 50%, transparent 100%),
+        radial-gradient(2px 2px at 22% 67%, rgba(255, 224, 166, .95) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 38% 19%, rgba(255, 239, 183, 1) 50%, transparent 100%),
+        radial-gradient(2px 2px at 61% 74%, rgba(255, 224, 166, .95) 50%, transparent 100%),
+        radial-gradient(2.5px 2.5px at 77% 32%, rgba(255, 239, 183, 1) 50%, transparent 100%),
+        radial-gradient(2px 2px at 91% 68%, rgba(255, 224, 166, .95) 50%, transparent 100%);
+      animation: hero-star-twinkle 2.3s ease-in-out infinite alternate;
+    }
+    .hero > * { position: relative; z-index: 2; }
+    @keyframes hero-star-twinkle {
+      from { opacity: .3; filter: brightness(.85); }
+      to { opacity: 1; filter: brightness(1.3); }
+    }
+    @media (prefers-reduced-motion: reduce) { .hero::after { animation: none; } }
     .hero-content { width: min(100%, 900px); }
     .hero-kicker { margin: 0 0 1rem; font-size: .78rem; font-weight: 800; letter-spacing: .18em; text-transform: uppercase; }
     h1 { margin: 0; font-family: var(--serif); font-size: clamp(3.2rem, 10vw, 6rem); font-style: italic; letter-spacing: -.04em; line-height: 1.05; }
