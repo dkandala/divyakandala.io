@@ -436,7 +436,7 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
         linear-gradient(180deg, rgba(40, 15, 47, .18) 0%, rgba(40, 15, 47, .34) 100%),
         url("assets/portfolio-hero-sky-raspberry.png");
       background-size: cover, cover;
-      background-position: center, 48% 50%;
+      background-position: center, 50% 50%;
       transform: scale(1.04);
       animation: hero-sky-drift 28s ease-in-out infinite alternate;
     }
@@ -461,8 +461,8 @@ linear-gradient(165deg, #c56d22 0%, #b44a53 36%, #793b74 67%, #173c43 100%);
     }
     .hero-content { position: relative; z-index: 2; }
     @keyframes hero-sky-drift {
-      from { background-position: center, 46% 50%; transform: scale(1.04); }
-      to { background-position: center, 54% 54%; transform: scale(1.1); }
+      from { transform: scale(1.04); }
+      to { transform: scale(1.08); }
     }
     @keyframes hero-star-twinkle {
       from { opacity: .3; filter: brightness(.85); }
